@@ -111,28 +111,51 @@ export default function CurriculumSection() {
   const selected = courses[activeCourse];
 
   return (
-    <section id="curriculum" className="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-200 relative">
+    <section id="curriculum" className="py-10 sm:py-16 bg-slate-50/70 border-b border-slate-200 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold mb-2.5">
             <span>Comprehensive Market Syllabus</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
             Explore Our Trading Courses & Curriculum
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+          <p className="text-xs sm:text-base text-slate-600 mt-2 leading-relaxed">
             Every course is engineered with one core objective: <span className="text-slate-900 font-bold">Independence</span>. You learn how to dissect charts, identify setups, and manage risk without depending on any external advisory signals.
           </p>
         </div>
 
+        {/* Mobile Horizontal Tabs Pill Bar */}
+        <div className="lg:hidden mb-4 -mx-4 px-4 overflow-x-auto flex gap-2 pb-2 scrollbar-none">
+          {courses.map((course, idx) => {
+            const isSelected = activeCourse === idx;
+            return (
+              <button
+                key={idx}
+                onClick={() => setActiveCourse(idx)}
+                className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                  isSelected
+                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25"
+                    : "bg-white text-slate-700 border border-slate-200"
+                }`}
+              >
+                <span>{course.name}</span>
+                <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold ${isSelected ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}`}>
+                  {course.badge}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* Tabbed Interactive Courses View */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mb-10">
           
-          {/* Course Selector Tabs */}
-          <div className="lg:col-span-5 space-y-2.5">
-            <h3 className="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-3">
+          {/* Desktop Course Selector Tabs */}
+          <div className="hidden lg:block lg:col-span-5 space-y-2.5">
+            <h3 className="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-2.5">
               Select Market Segment
             </h3>
             {courses.map((course, idx) => {
@@ -141,7 +164,7 @@ export default function CurriculumSection() {
                 <button
                   key={idx}
                   onClick={() => setActiveCourse(idx)}
-                  className={`w-full text-left p-4 rounded-xl border transition duration-200 flex items-center justify-between cursor-pointer ${
+                  className={`w-full text-left p-3.5 rounded-xl border transition duration-200 flex items-center justify-between cursor-pointer ${
                     isSelected
                       ? "bg-emerald-600 border-emerald-600 text-white shadow-md"
                       : "bg-white border-slate-200 hover:border-slate-300 text-slate-800 clean-card-shadow"
@@ -171,45 +194,47 @@ export default function CurriculumSection() {
           {/* Active Course Details Card with Dynamic Image */}
           <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200 overflow-hidden clean-card-shadow">
             
-            {/* Header Image for Active Course */}
-            <div className="relative h-44 sm:h-52 w-full bg-slate-100">
+            {/* Header Image for Active Course - Guaranteed full head & instructor visibility */}
+            <div className="relative h-56 sm:h-72 md:h-80 w-full bg-slate-900 overflow-hidden">
               <Image
                 src={selected.image}
                 alt={selected.imageAlt}
                 fill
-                className="object-cover"
+                priority
+                className="object-cover object-top"
+                style={{ objectPosition: "center 8%" }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent"></div>
-              <div className="absolute bottom-4 left-6 right-6 flex items-end justify-between">
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent"></div>
+              <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-6 sm:right-6 flex items-end justify-between">
                 <div>
-                  <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500 text-slate-950 shadow-sm">
+                  <span className="text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-emerald-500 text-slate-950 shadow-sm">
                     {selected.badge}
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-white mt-1.5 drop-shadow-sm">
+                  <h3 className="text-lg sm:text-2xl font-black text-white mt-1 drop-shadow-sm">
                     {selected.name}
                   </h3>
                 </div>
-                <span className="text-xs font-semibold text-slate-200 hidden sm:inline bg-slate-900/60 px-2.5 py-1 rounded-md backdrop-blur-xs">
+                <span className="text-[11px] sm:text-xs font-semibold text-slate-200 hidden sm:inline bg-slate-900/60 px-2.5 py-1 rounded-md backdrop-blur-xs">
                   Offline & Online
                 </span>
               </div>
             </div>
 
-            <div className="p-6 sm:p-8">
-              <p className="text-sm text-slate-600 leading-relaxed">
+            <div className="p-4 sm:p-7">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {selected.summary}
               </p>
 
-              <div className="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div className="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                 <span className="text-slate-700 font-bold block mb-1">What the Curriculum Covers:</span>
                 <p className="text-slate-600">{selected.covers}</p>
               </div>
 
-              <div className="mt-5">
-                <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">
+              <div className="mt-4">
+                <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5">
                   Key Modules & Frameworks:
                 </h4>
-                <ul className="space-y-2.5">
+                <ul className="space-y-2">
                   {selected.topics.map((topic, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
                       <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
@@ -222,19 +247,19 @@ export default function CurriculumSection() {
               </div>
 
               {selected.note && (
-                <div className="mt-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium flex items-start gap-2">
+                <div className="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium flex items-start gap-2">
                   <InfoIcon className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                   <span>{selected.note}</span>
                 </div>
               )}
 
-              <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="text-xs text-slate-500 text-center sm:text-left">
                   Want to see the full syllabus PDF with week-by-week module breakdown?
                 </div>
                 <a
                   href="#counselling-form"
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs tracking-wide shadow-sm transition whitespace-nowrap cursor-pointer transform hover:scale-105 active:scale-95"
+                  className="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs tracking-wide shadow-sm transition whitespace-nowrap cursor-pointer transform hover:scale-105 active:scale-95"
                 >
                   Get Full Course Details & Fees →
                 </a>
@@ -246,8 +271,8 @@ export default function CurriculumSection() {
         </div>
 
         {/* The Curriculum at a Glance (8 Pillars from Page 3) */}
-        <div className="mt-16 pt-12 border-t border-slate-200">
-          <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="mt-10 pt-8 border-t border-slate-200">
+          <div className="text-center max-w-2xl mx-auto mb-6">
             <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
               The Curriculum at a Glance
             </h3>
@@ -256,13 +281,13 @@ export default function CurriculumSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             {syllabusPoints.map((item, index) => (
               <div
                 key={index}
-                className="p-5 rounded-xl bg-white border border-slate-200 clean-card-shadow hover:-translate-y-1 transition duration-200"
+                className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 clean-card-shadow hover:-translate-y-1 transition duration-200"
               >
-                <div className="flex items-center gap-2 mb-2">
+                <div className="flex items-center gap-2 mb-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
                   <h4 className="text-sm font-bold text-slate-900">{item.title}</h4>
                 </div>
@@ -273,7 +298,7 @@ export default function CurriculumSection() {
             ))}
           </div>
 
-          <div className="mt-8 text-center">
+          <div className="mt-6 text-center">
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto italic font-medium">
               &quot;The educational objective is independence: learning to analyse charts and build a personal trading plan rather than relying on third-party calls.&quot;
             </p>

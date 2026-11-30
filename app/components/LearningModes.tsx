@@ -59,26 +59,26 @@ export default function LearningModes() {
   ];
 
   return (
-    <section id="learning-modes" className="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-200 relative">
+    <section id="learning-modes" className="py-10 sm:py-16 bg-slate-50/70 border-b border-slate-200 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <ScrollReveal>
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-800 text-xs font-bold mb-3">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-800 text-xs font-bold mb-2.5">
               <span>Flexible Training Options</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
               Choose Your Learning Mode
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+            <p className="text-xs sm:text-base text-slate-600 mt-2 leading-relaxed">
               Whether you prefer in-person classroom interaction, live interactive online batches, or self-paced video modules, our curriculum is engineered for maximum retention.
             </p>
           </div>
         </ScrollReveal>
 
         {/* 3 Mode Cards with Real Photos */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {modes.map((mode, index) => {
             const Icon = mode.icon;
             return (
@@ -96,13 +96,14 @@ export default function LearningModes() {
                     </div>
                   )}
 
-                  {/* Card Header Image */}
-                  <div className="relative h-48 w-full overflow-hidden bg-slate-100 group">
+                  {/* Card Header Image - object-position ensures heads are not cut */}
+                  <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-900 group">
                     <Image
                       src={mode.image}
                       alt={mode.imageAlt}
                       fill
-                      className="object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
+                      className="object-cover object-top group-hover:scale-108 transition-transform duration-500 ease-out"
+                      style={{ objectPosition: "center 8%" }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
                     <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
@@ -115,16 +116,16 @@ export default function LearningModes() {
                     </div>
                   </div>
 
-                  <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="text-xl font-bold text-slate-900 mb-2">
+                      <h3 className="text-xl font-bold text-slate-900 mb-1.5">
                         {mode.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
                         {mode.desc}
                       </p>
 
-                      <ul className="space-y-3 mb-8">
+                      <ul className="space-y-2.5 mb-6">
                         {mode.points.map((pt, i) => (
                           <li key={i} className="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
                             <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
@@ -139,7 +140,7 @@ export default function LearningModes() {
                     <div>
                       <a
                         href="#counselling-form"
-                        className={`w-full py-3.5 px-4 rounded-xl text-center font-bold text-xs tracking-wide transition flex items-center justify-center gap-1.5 transform hover:scale-[1.02] active:scale-95 cursor-pointer ${
+                        className={`w-full py-3 px-4 rounded-xl text-center font-bold text-xs tracking-wide transition flex items-center justify-center gap-1.5 transform hover:scale-[1.02] active:scale-95 cursor-pointer ${
                           mode.popular
                             ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
                             : "bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200"

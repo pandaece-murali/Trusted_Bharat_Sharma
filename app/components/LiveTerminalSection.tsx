@@ -78,7 +78,7 @@ export default function LiveTerminalSection() {
   const current = chartData[activeTab];
 
   return (
-    <section className="py-20 sm:py-28 bg-[#050811] text-white relative overflow-hidden border-y border-slate-800">
+    <section className="py-10 sm:py-16 bg-[#050811] text-white relative overflow-hidden border-y border-slate-800">
       {/* Background glow effects */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-emerald-500/10 blur-[130px] rounded-full pointer-events-none"></div>
       <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-teal-500/10 blur-[130px] rounded-full pointer-events-none"></div>
@@ -86,22 +86,22 @@ export default function LiveTerminalSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4 animate-float">
+        <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2.5 animate-float">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
             Real-Market Practical Execution
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
             Inside Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Institutional Analysis</span> Desk
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+          <p className="text-xs sm:text-base text-slate-300 mt-2 leading-relaxed">
             We don’t rely on retail indicator lag. We teach you how banks, market makers, and institutional algorithms deliver price through order blocks, liquidity sweeps, and fair value gaps.
           </p>
         </div>
 
         {/* Tab Controls */}
-        <div className="flex justify-center mb-8">
-          <div className="inline-flex p-1.5 rounded-2xl bg-slate-900 border border-slate-850 shadow-inner">
+        <div className="flex justify-center mb-6">
+          <div className="inline-flex p-1 rounded-2xl bg-slate-900 border border-slate-850 shadow-inner">
             <button
               onClick={() => setActiveTab("eurusd")}
               className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
@@ -284,12 +284,12 @@ export default function LiveTerminalSection() {
           {/* Institutional Multi-Screen Floor Banner */}
           <div className="border-t border-slate-800/80 bg-slate-950/90 p-6 sm:p-8">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-              <div className="md:col-span-5 relative h-48 sm:h-56 rounded-2xl overflow-hidden border border-slate-800">
+              <div className="md:col-span-5 relative h-56 sm:h-64 rounded-2xl overflow-hidden border border-slate-800">
                 <Image
                   src="/trading-floor.jpg"
                   alt="Traders Trusted Academy Institutional Multi-Screen Trading Room"
                   fill
-                  className="object-cover hover:scale-105 transition-transform duration-500"
+                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-3 left-3 right-3 text-xs font-semibold text-white bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-700/80 backdrop-blur-xs flex items-center gap-2">

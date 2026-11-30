@@ -6,7 +6,7 @@ import ScrollReveal from "./ScrollReveal";
 
 export default function CtaBottomSection() {
   return (
-    <section className="py-16 sm:py-24 bg-white border-b border-slate-200 relative">
+    <section className="py-10 sm:py-16 bg-white border-b border-slate-200 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

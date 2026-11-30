@@ -7,37 +7,37 @@ import { ShieldCheckIcon, StarIcon } from "./Icons";
 
 export default function HeroSection() {
   return (
-    <section className="relative pt-10 pb-16 lg:py-20 overflow-hidden hero-light-gradient border-b border-slate-200">
+    <section className="relative pt-4 pb-8 sm:pt-6 sm:pb-12 lg:py-12 overflow-hidden hero-light-gradient border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           
           {/* Left Column: PPC Headline, Trust Signals & Value Propositions */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left">
             
             {/* Top Qualification Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-bold">
               <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
               <span>Mentor-Led Market Education for Beginners & Self-Taught Learners</span>
             </div>
 
             {/* Main Google Ads High-Impact Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[2.85rem] font-black text-slate-900 tracking-tight leading-[1.18]">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[2.75rem] font-black text-slate-900 tracking-tight leading-[1.2]">
               Structured <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700">Forex Trading</span> Courses, Stock Market Training & Options Trading Classes
             </h1>
 
             {/* Subtitle / Core Hook */}
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            <p className="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
               Traders Trusted Academy offers a step-by-step curriculum built around chart analysis, technical frameworks, risk management, and trading discipline — taught by active, <strong className="text-slate-900 font-bold">NISM-qualified market educator Bharat Sharma</strong>.
             </p>
 
             {/* Strict Regulatory Banner / Trust badge */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 flex items-center gap-3 clean-card-shadow">
-              <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
-                <ShieldCheckIcon className="w-5 h-5 text-emerald-700" />
+            <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 flex items-center gap-2.5 sm:gap-3 clean-card-shadow">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
+                <ShieldCheckIcon className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700" />
               </div>
               <div className="text-left">
-                <span className="font-bold text-slate-900 block">Strict Educational Integrity:</span>
-                <span className="text-slate-600">We provide market education only. No tips. No signals. No advisory services. Learn to trade independently.</span>
+                <span className="font-bold text-slate-900 block text-xs">Strict Educational Integrity:</span>
+                <span className="text-[11px] sm:text-xs text-slate-600">We provide market education only. No tips. No signals. No advisory services. Learn to trade independently.</span>
               </div>
             </div>
 

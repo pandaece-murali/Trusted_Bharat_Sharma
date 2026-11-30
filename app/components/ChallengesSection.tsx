@@ -39,19 +39,19 @@ export default function ChallengesSection() {
   ];
 
   return (
-    <section className="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-200 relative">
+    <section className="py-10 sm:py-16 bg-slate-50/70 border-b border-slate-200 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header with Scroll Reveal */}
         <ScrollReveal>
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold mb-3">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold mb-2.5">
               <span>The Reality of Learning Markets Alone</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
               Common Challenges in Self-Taught Trading
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+            <p className="text-xs sm:text-base text-slate-600 mt-2 leading-relaxed">
               Many learners begin their trading journey through scattered social media clips, conflicting group messages, and painful trial-and-error. Our structured classes replace costly guesswork with an institutional, repeatable framework.
             </p>
           </div>

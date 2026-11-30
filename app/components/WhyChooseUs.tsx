@@ -51,18 +51,18 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section id="why-us" className="py-16 sm:py-24 bg-white border-b border-slate-200 relative">
+    <section id="why-us" className="py-10 sm:py-16 bg-white border-b border-slate-200 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <ScrollReveal>
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-3">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-2.5">
               <span>The Traders Trusted Advantage</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
               Why Learners Choose Traders Trusted Academy
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+            <p className="text-xs sm:text-base text-slate-600 mt-2 leading-relaxed">
               Our mission is not to sell trading signals or unrealistic hype. We build disciplined, knowledgeable market participants capable of independent chart analysis.
             </p>
           </div>

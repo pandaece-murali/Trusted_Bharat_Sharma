@@ -6,21 +6,22 @@ import ScrollReveal from "./ScrollReveal";
 
 export default function MentorSection() {
   return (
-    <section id="mentor" className="py-16 sm:py-24 bg-white border-b border-slate-200 relative">
+    <section id="mentor" className="py-10 sm:py-16 bg-white border-b border-slate-200 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <ScrollReveal>
           <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden form-card-shadow hover:shadow-2xl transition-all duration-500">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-8 sm:p-12 lg:p-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-6 sm:p-10 lg:p-12">
               
               {/* Mentor Image & Credential Card */}
               <div className="lg:col-span-5 flex flex-col items-center">
-                <div className="relative w-64 h-64 sm:w-72 sm:h-72 rounded-3xl overflow-hidden border-4 border-emerald-500/20 shadow-xl group">
+                <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden border-4 border-emerald-500/20 shadow-xl group">
                   <Image
                     src="/bharat-sharma.jpg"
                     alt="Bharat Sharma - Founder & Mentor at Traders Trusted Academy"
                     fill
                     className="object-cover object-top group-hover:scale-108 transition-transform duration-700 ease-out"
+                    style={{ objectPosition: "center 8%" }}
                     priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>

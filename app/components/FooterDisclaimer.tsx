@@ -7,12 +7,12 @@ export default function FooterDisclaimer() {
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
 
   return (
-    <footer className="bg-slate-50 text-slate-600 border-t border-slate-200 pt-16 pb-24 lg:pb-16 text-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <footer className="bg-slate-50 text-slate-600 border-t border-slate-200 pt-10 pb-20 lg:pb-12 text-xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         
         {/* Brand & Mission Row */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          <div className="md:col-span-5 space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div className="md:col-span-5 space-y-2.5">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-black text-sm">
                 T
@@ -24,10 +24,6 @@ export default function FooterDisclaimer() {
             <p className="text-slate-600 text-xs leading-relaxed max-w-sm">
               Mentor-led financial market education founded by Bharat Sharma (NISM-Qualified Trader). Empowering retail market participants through structured technical analysis, wave theory, SMC, and strict risk discipline.
             </p>
-            <div className="text-slate-800 font-medium">
-              Official Website:{" "}
-              <span className="text-emerald-700 font-bold">traderstrustedacademy.org</span>
-            </div>
           </div>
 
           <div className="md:col-span-3 space-y-2">

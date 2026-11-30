@@ -100,20 +100,20 @@ export default function TestimonialsScroll() {
   };
 
   return (
-    <section className="py-16 sm:py-24 bg-white border-b border-slate-200 relative overflow-hidden">
+    <section className="py-10 sm:py-16 bg-white border-b border-slate-200 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <ScrollReveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 sm:mb-8">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-2">
                 <span>Verified Learner Feedback</span>
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
                 What Students Say About Mentorship with Bharat Sharma
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
+              <p className="text-xs sm:text-base text-slate-600 mt-1.5 max-w-2xl">
                 Real feedback from beginners and self-taught traders who replaced guesswork with structured chart analysis.
               </p>
             </div>
