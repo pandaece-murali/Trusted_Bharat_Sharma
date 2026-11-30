@@ -50,6 +50,10 @@ export default function HeaderNotice() {
             <a href="#why-us" className="hover:text-emerald-600 transition">Why Choose Us</a>
             <a href="#mentor" className="hover:text-emerald-600 transition">Meet Bharat Sharma</a>
             <a href="#learning-modes" className="hover:text-emerald-600 transition">Learning Modes</a>
+            <a href="/best-forex-broker" className="text-emerald-600 hover:text-emerald-700 font-bold transition flex items-center gap-1">
+              <span>Best Forex Broker</span>
+              <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-full font-bold">Regulated</span>
+            </a>
             <a href="#faq" className="hover:text-emerald-600 transition">FAQ</a>
           </nav>
 

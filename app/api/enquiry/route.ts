@@ -5,7 +5,7 @@ import path from "path";
 export async function POST(request: Request) {
   try {
     const data = await request.json();
-    const { name, phone, email, course, mode } = data;
+    const { name, phone, email, course, mode, country, experience, accountType, sourceContext } = data;
 
     if (!name || !phone) {
       return NextResponse.json(
@@ -20,10 +20,13 @@ export async function POST(request: Request) {
       phone,
       email: email || "N/A",
       course: course || "General",
-      mode: mode || "Live Online",
+      mode: mode || "N/A",
+      country: country || "India",
+      experience: experience || "N/A",
+      accountType: accountType || "Standard",
       timestamp: new Date().toISOString(),
       userAgent: request.headers.get("user-agent") || "unknown",
-      source: "Google Ads PPC Landing Page",
+      source: sourceContext || "Google Ads PPC Landing Page",
     };
 
     // Store in a local leads.json file so leads are never lost

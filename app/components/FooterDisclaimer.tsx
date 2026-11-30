@@ -37,6 +37,7 @@ export default function FooterDisclaimer() {
               <li><a href="#curriculum" className="hover:text-emerald-700 transition">Gold (XAU/USD) Trading</a></li>
               <li><a href="#curriculum" className="hover:text-emerald-700 transition">Crypto Market Structure</a></li>
               <li><a href="#curriculum" className="hover:text-emerald-700 transition">Index & Nifty Trading</a></li>
+              <li className="pt-1 border-t border-slate-200/60"><a href="/best-forex-broker" className="text-emerald-700 font-bold hover:underline flex items-center gap-1"><span>Best Regulated Forex Broker</span> →</a></li>
             </ul>
           </div>
 
