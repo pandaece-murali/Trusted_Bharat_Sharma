@@ -379,19 +379,19 @@ export default function BestForexBrokerPage() {
         </div>
       </div>
 
-      {/* 4.5 Mentor Verification & Institutional Broker Standards */}
+      {/* 4.5 Founder & Institutional Broker Standards */}
       <section id="broker-details" className="py-10 sm:py-16 bg-slate-50/70 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-2.5">
-              <span>Mentor-Verified Broker Partner</span>
+              <span>Broker Leadership &amp; Institutional Vision</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Institutional Broker Standards & Mentorship Verification
+              Institutional Broker Standards &amp; Founder Leadership
             </h2>
             <p className="text-xs sm:text-base text-slate-600 mt-2 leading-relaxed">
-              Personally vetted and recommended by Bharat Sharma for strict ECN liquidity, zero dealing-desk conflict, and Tier-1 segregated fund security.
+              Founded and engineered by Bharat Sharma — built for active traders who demand true 0.0 pip raw interbank spreads, no dealing desk conflict, and Tier-1 capital security.
             </p>
           </div>
 
@@ -412,7 +412,7 @@ export default function BestForexBrokerPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
                   <div className="absolute bottom-2.5 left-2 right-2 text-center">
                     <span className="px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-black uppercase tracking-wider shadow">
-                      Verified Practitioner
+                      Forex Broker Founder
                     </span>
                   </div>
                 </div>
@@ -422,7 +422,7 @@ export default function BestForexBrokerPage() {
                     ✓ NISM-Qualified
                   </span>
                   <span className="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-slate-700 text-[11px] font-bold">
-                    ✓ ECN Audited
+                    ✓ Pure STP / ECN
                   </span>
                 </div>
               </div>
@@ -431,21 +431,21 @@ export default function BestForexBrokerPage() {
               <div className="lg:col-span-8 text-center lg:text-left space-y-4">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/70 text-emerald-900 text-xs font-bold mb-2">
-                    <span>Mentor Endorsement</span>
+                    <span>Broker Founder &amp; Senior Mentor</span>
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                     Bharat Sharma
                   </h3>
                   <p className="text-sm sm:text-base text-emerald-700 font-bold">
-                    Founder &amp; Senior Mentor, Traders Trusted
+                    Founder &amp; Senior Mentor, Traders Trusted FX
                   </p>
                 </div>
 
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  &ldquo;In professional trading, your execution infrastructure is just as vital as your risk strategy. Many retail traders fail not from faulty setups, but because they trade on B-book dealing desks that widen spreads during high-impact news, hit stop-losses with artificial slippage, and hold unsegregated funds.
+                  &ldquo;As active market practitioners, we founded our forex brokerage infrastructure with one non-negotiable mission: complete execution transparency. Having spent years in global currency and gold markets, I know firsthand the damage caused by retail dealing desks running B-book operations, widening spreads during news, and triggering artificial slippage.
                 </p>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  I endorse this institutional broker partner because it guarantees direct STP/ECN routing to Tier-1 interbank liquidity, raw 0.0 pip spreads, and complete segregation of client capital in global investment-grade banks. When our traders execute, they execute with institutional confidence.&rdquo;
+                  We engineered Traders Trusted FX to eliminate every conflict of interest. Our traders receive true 0.0 pip raw interbank spreads, direct ultra-low latency fiber execution to Tier-1 institutional banks, and complete segregation of client capital in global investment-grade banking institutions. When you trade with us, you trade with true institutional confidence.&rdquo;
                 </p>
 
                 {/* 4 Core Verification Guarantees */}
