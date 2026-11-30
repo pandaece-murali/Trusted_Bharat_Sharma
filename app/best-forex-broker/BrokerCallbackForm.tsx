@@ -118,21 +118,21 @@ export default function BrokerCallbackForm({
   return (
     <div
       id={id}
-      className="relative rounded-2xl bg-white border border-slate-200 p-5 sm:p-7 form-card-shadow"
+      className="relative rounded-2xl bg-white border border-slate-200 p-4 sm:p-6 form-card-shadow"
     >
       {/* Top Tag */}
-      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-slate-900 text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md flex items-center gap-1.5 whitespace-nowrap border border-slate-700">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+      <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-slate-900 text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full shadow-md flex items-center gap-1.5 whitespace-nowrap border border-slate-700">
+        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-ping"></span>
         Regulated Trading Environment
       </div>
 
       {!submitted ? (
         <>
-          <div className="text-center mb-4 sm:mb-5 pt-1">
-            <h3 className="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          <div className="text-center mb-3 sm:mb-4 pt-1">
+            <h3 className="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">
               {title}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 leading-relaxed">
               {subtitle}
             </p>
           </div>

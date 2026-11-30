@@ -61,7 +61,7 @@ export default function HeaderNotice() {
           <div className="flex items-center">
             <a
               href="#counselling-form"
-              className="px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-emerald-600/20 transition transform active:scale-95"
+              className="hidden sm:inline-flex px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-emerald-600/20 transition transform active:scale-95"
             >
               Book Free Counselling
             </a>
