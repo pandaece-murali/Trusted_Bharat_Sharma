@@ -1,0 +1,168 @@
+"use client";
+
+import React from "react";
+import { BuildingIcon, LaptopIcon, VideoPlayIcon } from "./Icons";
+
+export default function LearningModes() {
+  const modes = [
+    {
+      id: "offline",
+      title: "Offline Classroom",
+      badge: "In-Person Mentorship",
+      icon: BuildingIcon,
+      desc: "Face-to-face mentorship and hands-on chart practice in an immersive physical academy setting.",
+      points: [
+        "Direct face-to-face guidance with mentor",
+        "Hands-on chart practice & live market trading room",
+        "Peer learning with serious fellow traders",
+        "Physical batch timings & interactive Q&A",
+      ],
+      cta: "Enquire About Offline Batches",
+    },
+    {
+      id: "online",
+      title: "Live Online Classes",
+      badge: "Most Popular",
+      icon: LaptopIcon,
+      desc: "Interactive, mentor-led sessions accessible from anywhere with live voice & screen interaction.",
+      points: [
+        "Live audio/video chart breakdowns in real-time",
+        "Ask questions & clear doubts instantly in session",
+        "Session recordings provided for revision",
+        "Weekend & evening batch slots for working professionals",
+      ],
+      cta: "Join Live Online Classes",
+      popular: true,
+    },
+    {
+      id: "recorded",
+      title: "Recorded Courses",
+      badge: "Self-Paced",
+      icon: VideoPlayIcon,
+      desc: "Structured, high-definition video modules accessible 24/7 to learn at your convenience.",
+      points: [
+        "Complete step-by-step video curriculum library",
+        "Learn at your own pace & revisit anytime",
+        "Access to community doubt-clearing portal",
+        "Periodic live doubt-clearing sessions included",
+      ],
+      cta: "Explore Recorded Courses",
+    },
+  ];
+
+  return (
+    <section id="learning-modes" className="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-200 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-800 text-xs font-bold mb-3">
+            <span>Flexible Training Options</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Choose Your Learning Mode
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+            Whether you prefer in-person classroom interaction, live interactive online batches, or self-paced video modules, our curriculum is engineered for maximum retention.
+          </p>
+        </div>
+
+        {/* 3 Mode Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {modes.map((mode) => {
+            const Icon = mode.icon;
+            return (
+              <div
+                key={mode.id}
+                className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition duration-300 relative bg-white ${
+                  mode.popular
+                    ? "border-2 border-emerald-600 shadow-xl shadow-emerald-900/5"
+                    : "border border-slate-200 clean-card-shadow hover:border-slate-300"
+                }`}
+              >
+                {mode.popular && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                    Recommended For Fast Results
+                  </div>
+                )}
+
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700">
+                      <Icon className="w-6 h-6 text-slate-700" />
+                    </div>
+                    <span className={`text-[11px] font-bold px-3 py-1 rounded-full ${
+                      mode.popular
+                        ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                        : "bg-slate-100 text-slate-600"
+                    }`}>
+                      {mode.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">
+                    {mode.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
+                    {mode.desc}
+                  </p>
+
+                  <ul className="space-y-3 mb-8">
+                    {mode.points.map((pt, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-xs text-slate-700">
+                        <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                          ✓
+                        </span>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <a
+                    href="#counselling-form"
+                    className={`w-full py-3.5 px-4 rounded-xl text-center font-bold text-xs tracking-wide transition flex items-center justify-center gap-1.5 ${
+                      mode.popular
+                        ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
+                        : "bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200"
+                    }`}
+                  >
+                    <span>{mode.cta}</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* A Growing Community of Learners from Page 4 */}
+        <div className="mt-16 rounded-2xl bg-white border border-slate-200 p-8 text-center max-w-4xl mx-auto clean-card-shadow">
+          <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-6">
+            A Growing Community of Serious Learners
+          </h3>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="p-3">
+              <span className="text-emerald-700 font-extrabold text-sm block">Multi-Asset</span>
+              <span className="text-xs text-slate-500">Forex, Stocks & Options</span>
+            </div>
+            <div className="p-3">
+              <span className="text-emerald-700 font-extrabold text-sm block">3 Formats</span>
+              <span className="text-xs text-slate-500">Classroom, Live & Video</span>
+            </div>
+            <div className="p-3">
+              <span className="text-emerald-700 font-extrabold text-sm block">Real-Chart</span>
+              <span className="text-xs text-slate-500">Applied Live Training</span>
+            </div>
+            <div className="p-3">
+              <span className="text-emerald-700 font-extrabold text-sm block">Ongoing</span>
+              <span className="text-xs text-slate-500">Post-Course Mentorship</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+}
