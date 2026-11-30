@@ -158,7 +158,7 @@ export default function BrokerCallbackForm({
                 placeholder="e.g. Vikram Malhotra"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm placeholder:text-slate-400 outline-none transition"
+                className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-base sm:text-sm placeholder:text-slate-400 outline-none transition"
               />
             </div>
 
@@ -173,7 +173,7 @@ export default function BrokerCallbackForm({
                 placeholder="name@example.com"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm placeholder:text-slate-400 outline-none transition"
+                className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-base sm:text-sm placeholder:text-slate-400 outline-none transition"
               />
             </div>
 
@@ -193,7 +193,7 @@ export default function BrokerCallbackForm({
                   placeholder="98765 43210"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-slate-900 rounded-r-xl px-3.5 py-2.5 text-sm placeholder:text-slate-400 outline-none transition"
+                  className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-slate-900 rounded-r-xl px-3.5 py-2.5 text-base sm:text-sm placeholder:text-slate-400 outline-none transition"
                 />
               </div>
             </div>

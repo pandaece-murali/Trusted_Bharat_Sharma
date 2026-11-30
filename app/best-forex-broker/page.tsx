@@ -17,6 +17,7 @@ import {
 export default function BestForexBrokerPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeMarketTab, setActiveMarketTab] = useState<string>("forex");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   const marketsData = [
     {
@@ -172,7 +173,7 @@ export default function BestForexBrokerPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-15 sm:h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link href="/best-forex-broker" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white font-black text-lg shadow-md shadow-emerald-600/20">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white font-black text-lg shadow-md shadow-emerald-600/20 shrink-0">
                 T
               </div>
               <div>
@@ -186,81 +187,139 @@ export default function BestForexBrokerPage() {
             </Link>
           </div>
 
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+          {/* Clean, Curated Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
             <a href="#markets" className="hover:text-emerald-600 transition">Markets</a>
             <a href="#platform" className="hover:text-emerald-600 transition">Platform & Execution</a>
             <a href="#account-types" className="hover:text-emerald-600 transition">Account Types</a>
             <a href="#funding" className="hover:text-emerald-600 transition">Funding & Security</a>
-            <a href="#how-to-open" className="hover:text-emerald-600 transition">How to Open</a>
-            <a href="#education" className="hover:text-emerald-600 transition">Risk & Education</a>
-            <a href="#faq" className="hover:text-emerald-600 transition">FAQ</a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-3">
             <a
               href="#broker-callback-form"
-              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-emerald-600/20 transition transform active:scale-95"
+              className="px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-emerald-600/20 transition transform active:scale-95"
             >
               Speak to Specialist
             </a>
+
+            {/* Mobile Menu Hamburger Button */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+              aria-label="Toggle Navigation"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {mobileMenuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
           </div>
         </div>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-slate-200 bg-white/98 backdrop-blur-md px-4 py-4 space-y-2.5 shadow-xl">
+            <a
+              href="#markets"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-lg text-sm font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700 transition"
+            >
+              Tradable Markets
+            </a>
+            <a
+              href="#platform"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-lg text-sm font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700 transition"
+            >
+              Platform & Execution Desk
+            </a>
+            <a
+              href="#account-types"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-lg text-sm font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700 transition"
+            >
+              Account Types & Spreads
+            </a>
+            <a
+              href="#funding"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-lg text-sm font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700 transition"
+            >
+              Funding & Capital Security
+            </a>
+            <div className="pt-2 border-t border-slate-100">
+              <a
+                href="#broker-callback-form"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm active:scale-98"
+              >
+                <span>Request Specialist Callback</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* 3. Hero Section (PDF Page 1 & 3) */}
-      <section className="relative pt-6 pb-10 sm:pt-8 sm:pb-14 lg:py-14 overflow-hidden hero-light-gradient border-b border-slate-200">
+      <section className="relative pt-4 pb-8 sm:pt-6 sm:pb-12 lg:py-14 overflow-hidden hero-light-gradient border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             
             {/* Left Content Column */}
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left">
+            <div className="lg:col-span-7 space-y-3.5 sm:space-y-5 text-center lg:text-left">
               
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-bold">
                 <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                <span>Regulated Tier-1 Environment • Segregated Funds in Tier-1 Banks</span>
+                <span>Regulated Tier-1 Environment • Segregated Client Funds</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[2.85rem] font-black text-slate-900 tracking-tight leading-[1.18]">
+              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[2.75rem] font-black text-slate-900 tracking-tight leading-[1.2]">
                 Trade Forex, Gold, Indices & CFDs with a <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700">Regulated Broker</span>
               </h1>
 
-              <p className="text-base sm:text-xl font-bold text-slate-800">
+              <p className="text-sm sm:text-lg font-bold text-slate-800">
                 Transparent pricing. Fast execution. Risk tools built in.
               </p>
 
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              <p className="text-xs sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                 Access global currency, metals and index markets through a strictly regulated trading environment. Tight institutional spreads from 0.0 pips, no dealing-desk intervention, and segregated client funds held in Tier-1 banking institutions.
               </p>
 
               {/* CTAs */}
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+              <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5">
                 <a
                   href="#broker-callback-form"
-                  className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-md shadow-emerald-600/25 transition transform hover:scale-105 active:scale-95 cursor-pointer"
+                  className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-md shadow-emerald-600/25 transition transform active:scale-95 text-center cursor-pointer"
                 >
                   Speak to an Account Specialist →
                 </a>
                 <a
                   href="#account-types"
-                  className="px-5 py-3.5 rounded-xl bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-bold text-xs sm:text-sm tracking-wide transition shadow-xs hover:bg-slate-50"
+                  className="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-bold text-xs sm:text-sm tracking-wide transition shadow-xs hover:bg-slate-50 text-center"
                 >
                   Compare Account Types
                 </a>
               </div>
 
               {/* 3 Value Pillars */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 text-left">
-                <div className="p-3 rounded-xl bg-white border border-slate-200 clean-card-shadow">
-                  <span className="text-emerald-600 font-black block text-sm">0.0 Pips</span>
-                  <p className="text-xs text-slate-600 mt-0.5">Ultra-tight raw spreads with no hidden markups</p>
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-2 text-left">
+                <div className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 clean-card-shadow">
+                  <span className="text-emerald-600 font-black block text-xs sm:text-sm">0.0 Pips</span>
+                  <p className="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Raw spreads, no markups</p>
                 </div>
-                <div className="p-3 rounded-xl bg-white border border-slate-200 clean-card-shadow">
-                  <span className="text-emerald-600 font-black block text-sm">&lt; 30ms</span>
-                  <p className="text-xs text-slate-600 mt-0.5">Low-latency order fill speed with no requotes</p>
+                <div className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 clean-card-shadow">
+                  <span className="text-emerald-600 font-black block text-xs sm:text-sm">&lt; 30ms</span>
+                  <p className="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Low-latency order fill</p>
                 </div>
-                <div className="p-3 rounded-xl bg-white border border-slate-200 clean-card-shadow">
-                  <span className="text-emerald-600 font-black block text-sm">100% Segregated</span>
-                  <p className="text-xs text-slate-600 mt-0.5">Client money held in Tier-1 partner banks</p>
+                <div className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 clean-card-shadow">
+                  <span className="text-emerald-600 font-black block text-xs sm:text-sm">100% Segregated</span>
+                  <p className="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Tier-1 banking custody</p>
                 </div>
               </div>
 
@@ -319,6 +378,206 @@ export default function BestForexBrokerPage() {
           </span>
         </div>
       </div>
+
+      {/* 4.5 Mentor Verification & Institutional Broker Standards */}
+      <section id="broker-details" className="py-10 sm:py-16 bg-slate-50/70 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-2.5">
+              <span>Mentor-Verified Broker Partner</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Institutional Broker Standards & Mentorship Verification
+            </h2>
+            <p className="text-xs sm:text-base text-slate-600 mt-2 leading-relaxed">
+              Personally vetted and recommended by Bharat Sharma for strict ECN liquidity, zero dealing-desk conflict, and Tier-1 segregated fund security.
+            </p>
+          </div>
+
+          {/* Bharat Sharma Founder & Senior Mentor Verification Card */}
+          <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden clean-card-shadow mb-10 p-6 sm:p-8 lg:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+              {/* Mentor Image */}
+              <div className="lg:col-span-4 flex flex-col items-center">
+                <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-2xl overflow-hidden border-4 border-emerald-500/20 shadow-xl group">
+                  <Image
+                    src="/bharat-sharma.jpg"
+                    alt="Bharat Sharma - Founder & Senior Mentor, Traders Trusted"
+                    fill
+                    sizes="(max-width: 640px) 192px, 224px"
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    style={{ objectPosition: "center 8%" }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-2.5 left-2 right-2 text-center">
+                    <span className="px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-black uppercase tracking-wider shadow">
+                      Verified Practitioner
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                  <span className="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-slate-700 text-[11px] font-bold">
+                    ✓ NISM-Qualified
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-slate-700 text-[11px] font-bold">
+                    ✓ ECN Audited
+                  </span>
+                </div>
+              </div>
+
+              {/* Mentor Bio & Broker Recommendation */}
+              <div className="lg:col-span-8 text-center lg:text-left space-y-4">
+                <div>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/70 text-emerald-900 text-xs font-bold mb-2">
+                    <span>Mentor Endorsement</span>
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                    Bharat Sharma
+                  </h3>
+                  <p className="text-sm sm:text-base text-emerald-700 font-bold">
+                    Founder &amp; Senior Mentor, Traders Trusted
+                  </p>
+                </div>
+
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  &ldquo;In professional trading, your execution infrastructure is just as vital as your risk strategy. Many retail traders fail not from faulty setups, but because they trade on B-book dealing desks that widen spreads during high-impact news, hit stop-losses with artificial slippage, and hold unsegregated funds.
+                </p>
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  I endorse this institutional broker partner because it guarantees direct STP/ECN routing to Tier-1 interbank liquidity, raw 0.0 pip spreads, and complete segregation of client capital in global investment-grade banks. When our traders execute, they execute with institutional confidence.&rdquo;
+                </p>
+
+                {/* 4 Core Verification Guarantees */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <div className="text-emerald-600 font-black text-base sm:text-lg">0.0 Pips</div>
+                    <div className="text-[11px] font-bold text-slate-700 mt-0.5">Raw Spread Base</div>
+                  </div>
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <div className="text-emerald-600 font-black text-base sm:text-lg">&lt; 28ms</div>
+                    <div className="text-[11px] font-bold text-slate-700 mt-0.5">Equinix Execution</div>
+                  </div>
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <div className="text-emerald-600 font-black text-base sm:text-lg">100% NDD</div>
+                    <div className="text-[11px] font-bold text-slate-700 mt-0.5">No Dealing Desk</div>
+                  </div>
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <div className="text-emerald-600 font-black text-base sm:text-lg">Tier-1</div>
+                    <div className="text-[11px] font-bold text-slate-700 mt-0.5">Bank Segregated</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Detailed Broker Specifications Matrix */}
+          <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden clean-card-shadow mb-8">
+            <div className="bg-slate-900 px-6 py-4 text-white flex items-center justify-between">
+              <div>
+                <h3 className="font-black text-base tracking-tight">Institutional Trading Parameter Matrix</h3>
+                <p className="text-xs text-slate-400 mt-0.5">Audited technical specifications and operational rules</p>
+              </div>
+              <span className="text-xs font-bold bg-emerald-600 text-white px-3 py-1 rounded-full hidden sm:inline-block">
+                100% STP / ECN Model
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 text-xs">
+              
+              {/* Left Column Parameters */}
+              <div className="divide-y divide-slate-100">
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 bg-slate-50/50">
+                  <span className="text-slate-500 font-medium">Broker Execution Model:</span>
+                  <span className="font-bold text-slate-900 sm:text-right">Pure ECN / STP (Straight-Through Processing)</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span className="text-slate-500 font-medium">Dealing Desk Policy:</span>
+                  <span className="font-bold text-emerald-700 sm:text-right">100% No Dealing Desk (NDD) Intervention</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 bg-slate-50/50">
+                  <span className="text-slate-500 font-medium">Average Order Fill Speed:</span>
+                  <span className="font-bold text-slate-900 sm:text-right">28 ms (Equinix LD4 / NY4 Fiber)</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span className="text-slate-500 font-medium">Liquidity Providers:</span>
+                  <span className="font-bold text-slate-900 sm:text-right">12+ Tier-1 Banks (Citi, Barclays, UBS, J.P. Morgan)</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 bg-slate-50/50">
+                  <span className="text-slate-500 font-medium">Minimum Initial Deposit:</span>
+                  <span className="font-bold text-slate-900 sm:text-right">$50 (Standard) / $200 (Raw Spread)</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span className="text-slate-500 font-medium">Spreads on Majors (EUR/USD):</span>
+                  <span className="font-bold text-emerald-700 sm:text-right">From 0.0 pips (Raw) | 1.0 pip (Standard)</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 bg-slate-50/50">
+                  <span className="text-slate-500 font-medium">Commission per Lot:</span>
+                  <span className="font-bold text-slate-900 sm:text-right">$0 (Standard) | $3.50 per lot/side (Raw Spread)</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span className="text-slate-500 font-medium">Minimum Trade Size:</span>
+                  <span className="font-bold text-slate-900 sm:text-right">0.01 Micro Lots (1,000 units)</span>
+                </div>
+              </div>
+
+              {/* Right Column Parameters */}
+              <div className="divide-y divide-slate-100">
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 bg-slate-50/50">
+                  <span className="text-slate-500 font-medium">Client Funds Custody:</span>
+                  <span className="font-bold text-slate-900 sm:text-right">Segregated Accounts in Tier-1 Global Banks</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span className="text-slate-500 font-medium">Negative Balance Protection:</span>
+                  <span className="font-bold text-emerald-700 sm:text-right">Yes • Guaranteed for all Retail Clients</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 bg-slate-50/50">
+                  <span className="text-slate-500 font-medium">Allowed Trading Strategies:</span>
+                  <span className="font-bold text-emerald-700 sm:text-right">Scalping, EAs, Hedging, News Trading Allowed</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span className="text-slate-500 font-medium">Trading Platforms:</span>
+                  <span className="font-bold text-slate-900 sm:text-right">MT4, MT5, cTrader, WebTrader, Mobile Apps</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 bg-slate-50/50">
+                  <span className="text-slate-500 font-medium">Margin Call / Stop-Out:</span>
+                  <span className="font-bold text-slate-900 sm:text-right">Margin Call: 80% | Stop-Out: 50%</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span className="text-slate-500 font-medium">Deposit & Withdrawal Fees:</span>
+                  <span className="font-bold text-emerald-700 sm:text-right">0% Fees on Deposits & Standard Withdrawals</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 bg-slate-50/50">
+                  <span className="text-slate-500 font-medium">Supported Base Currencies:</span>
+                  <span className="font-bold text-slate-900 sm:text-right">USD, EUR, GBP, AUD, JPY, CHF, USDT</span>
+                </div>
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                  <span className="text-slate-500 font-medium">Desk Support Availability:</span>
+                  <span className="font-bold text-slate-900 sm:text-right">24/5 Direct Phone Line, Live Chat & Dedicated Manager</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          {/* Quick Consultation CTA */}
+          <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-900 to-teal-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+            <div>
+              <h4 className="text-base font-bold">Require Tailored Institutional or High-Volume Pricing?</h4>
+              <p className="text-xs text-slate-300 mt-0.5">
+                Speak directly with an account specialist to configure custom commission rebates or FIX API connection.
+              </p>
+            </div>
+            <a
+              href="#broker-callback-form"
+              className="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-bold text-xs whitespace-nowrap transition cursor-pointer shadow-sm"
+            >
+              Speak to Specialist Now →
+            </a>
+          </div>
+
+        </div>
+      </section>
 
       {/* 5. What You Get Access To (PDF Page 1) */}
       <section id="markets" className="py-10 sm:py-16 bg-white border-b border-slate-200">
