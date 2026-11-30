@@ -200,7 +200,8 @@ export default function CurriculumSection() {
                 src={selected.image}
                 alt={selected.imageAlt}
                 fill
-                priority
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 720px"
+                loading="lazy"
                 className="object-cover object-top"
                 style={{ objectPosition: "center 8%" }}
               />

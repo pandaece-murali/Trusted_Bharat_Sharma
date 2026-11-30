@@ -20,9 +20,10 @@ export default function MentorSection() {
                     src="/bharat-sharma.jpg"
                     alt="Bharat Sharma - Founder & Mentor at Traders Trusted Academy"
                     fill
+                    sizes="(max-width: 640px) 224px, 256px"
+                    loading="lazy"
                     className="object-cover object-top group-hover:scale-108 transition-transform duration-700 ease-out"
                     style={{ objectPosition: "center 8%" }}
-                    priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
                   <div className="absolute bottom-3 left-3 right-3 text-center">

@@ -102,6 +102,8 @@ export default function LearningModes() {
                       src={mode.image}
                       alt={mode.imageAlt}
                       fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 380px"
+                      loading="lazy"
                       className="object-cover object-top group-hover:scale-108 transition-transform duration-500 ease-out"
                       style={{ objectPosition: "center 8%" }}
                     />

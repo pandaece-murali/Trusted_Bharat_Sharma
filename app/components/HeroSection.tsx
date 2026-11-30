@@ -80,13 +80,13 @@ export default function HeroSection() {
             <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs text-slate-600">
               <div className="flex -space-x-2">
                 <div className="relative w-8 h-8 rounded-full border-2 border-white overflow-hidden shadow-xs">
-                  <Image src="/offline-classroom.jpg" alt="Student" fill className="object-cover" />
+                  <Image src="/offline-classroom.jpg" alt="Student" fill sizes="32px" className="object-cover" />
                 </div>
                 <div className="relative w-8 h-8 rounded-full border-2 border-white overflow-hidden shadow-xs">
-                  <Image src="/live-online-class.jpg" alt="Student" fill className="object-cover" />
+                  <Image src="/live-online-class.jpg" alt="Student" fill sizes="32px" className="object-cover" />
                 </div>
                 <div className="relative w-8 h-8 rounded-full border-2 border-white overflow-hidden shadow-xs">
-                  <Image src="/chart-analysis.jpg" alt="Student" fill className="object-cover" />
+                  <Image src="/chart-analysis.jpg" alt="Student" fill sizes="32px" className="object-cover" />
                 </div>
                 <div className="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-[10px] flex items-center justify-center border-2 border-white shadow-xs">
                   500+
