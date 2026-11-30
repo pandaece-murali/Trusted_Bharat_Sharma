@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import LeadForm from "./LeadForm";
-import { ShieldCheckIcon } from "./Icons";
+import { ShieldCheckIcon, StarIcon } from "./Icons";
 
 export default function HeroSection() {
   return (
@@ -75,17 +76,44 @@ export default function HeroSection() {
               </div>
             </div>
 
+            {/* Live Student Community Avatar Proof */}
+            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs text-slate-600">
+              <div className="flex -space-x-2">
+                <div className="relative w-8 h-8 rounded-full border-2 border-white overflow-hidden shadow-xs">
+                  <Image src="/offline-classroom.jpg" alt="Student" fill className="object-cover" />
+                </div>
+                <div className="relative w-8 h-8 rounded-full border-2 border-white overflow-hidden shadow-xs">
+                  <Image src="/live-online-class.jpg" alt="Student" fill className="object-cover" />
+                </div>
+                <div className="relative w-8 h-8 rounded-full border-2 border-white overflow-hidden shadow-xs">
+                  <Image src="/chart-analysis.jpg" alt="Student" fill className="object-cover" />
+                </div>
+                <div className="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-[10px] flex items-center justify-center border-2 border-white shadow-xs">
+                  500+
+                </div>
+              </div>
+              <div className="text-left leading-tight">
+                <div className="flex items-center gap-1 text-amber-400">
+                  {[...Array(5)].map((_, i) => (
+                    <StarIcon key={i} className="w-3.5 h-3.5 fill-amber-400" />
+                  ))}
+                  <span className="text-slate-800 font-bold text-xs ml-1">4.9/5</span>
+                </div>
+                <span className="text-[11px] text-slate-500 font-medium">Mentored across Forex, Stocks & Options</span>
+              </div>
+            </div>
+
             {/* Quick CTAs and Modes */}
             <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
               <a
                 href="#counselling-form"
-                className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm tracking-wide shadow-md shadow-emerald-600/20 transition transform active:scale-95"
+                className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm tracking-wide shadow-md shadow-emerald-600/20 transition transform hover:scale-105 active:scale-95 cursor-pointer"
               >
                 Book a Free Counselling Session
               </a>
               <a
                 href="#curriculum"
-                className="px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 hover:text-slate-900 font-bold text-sm transition"
+                className="px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 hover:text-slate-900 font-bold text-sm transition cursor-pointer"
               >
                 View Course Details ↓
               </a>

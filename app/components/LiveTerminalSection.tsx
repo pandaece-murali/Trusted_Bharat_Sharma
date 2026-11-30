@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 
 export default function LiveTerminalSection() {
   const [activeTab, setActiveTab] = useState<"eurusd" | "gold" | "nifty">("eurusd");
@@ -20,12 +21,12 @@ export default function LiveTerminalSection() {
         { height: 60, y: 50, isBullish: true, x: 65 },
         { height: 35, y: 45, isBullish: false, x: 100 },
         { height: 75, y: 30, isBullish: true, x: 135 },
-        { height: 90, y: 20, isBullish: false, x: 170, sweep: true }, // Sweep
+        { height: 90, y: 20, isBullish: false, x: 170, sweep: true },
         { height: 45, y: 75, isBullish: false, x: 205 },
-        { height: 30, y: 95, isBullish: true, x: 240, fvg: true }, // FVG Retest / Entry
+        { height: 30, y: 95, isBullish: true, x: 240, fvg: true },
         { height: 70, y: 65, isBullish: true, x: 275 },
         { height: 95, y: 35, isBullish: true, x: 310 },
-        { height: 110, y: 10, isBullish: true, x: 345, target: true }, // Target
+        { height: 110, y: 10, isBullish: true, x: 345, target: true },
       ],
     },
     gold: {
@@ -188,7 +189,6 @@ export default function LiveTerminalSection() {
                   {/* Candlesticks */}
                   {current.candleSequence.map((c, i) => (
                     <g key={i} className="animate-candle">
-                      {/* Wick */}
                       <line
                         x1={c.x + 8}
                         y1={c.y - 12}
@@ -197,7 +197,6 @@ export default function LiveTerminalSection() {
                         stroke={c.isBullish ? "#10b981" : "#f43f5e"}
                         strokeWidth="1.5"
                       />
-                      {/* Candle Body */}
                       <rect
                         x={c.x}
                         y={c.y}
@@ -207,7 +206,6 @@ export default function LiveTerminalSection() {
                         fill={c.isBullish ? "#10b981" : "#f43f5e"}
                         opacity="0.95"
                       />
-                      {/* Callout markers */}
                       {c.sweep && (
                         <g>
                           <rect x={c.x - 30} y={c.y - 18} width="76" height="14" rx="4" fill="#0f172a" stroke="#f59e0b" strokeWidth="1" />
@@ -273,7 +271,7 @@ export default function LiveTerminalSection() {
               <div className="pt-2">
                 <a
                   href="#counselling-form"
-                  className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Learn This Complete Framework 1-on-1</span>
                   <span>→</span>
@@ -282,6 +280,48 @@ export default function LiveTerminalSection() {
             </div>
 
           </div>
+
+          {/* Institutional Multi-Screen Floor Banner */}
+          <div className="border-t border-slate-800/80 bg-slate-950/90 p-6 sm:p-8">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div className="md:col-span-5 relative h-48 sm:h-56 rounded-2xl overflow-hidden border border-slate-800">
+                <Image
+                  src="/trading-floor.jpg"
+                  alt="Traders Trusted Academy Institutional Multi-Screen Trading Room"
+                  fill
+                  className="object-cover hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                <div className="absolute bottom-3 left-3 right-3 text-xs font-semibold text-white bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-700/80 backdrop-blur-xs flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span>Live Academy Trading Room</span>
+                </div>
+              </div>
+              <div className="md:col-span-7 space-y-2">
+                <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                  Physical & Virtual Trading Floors
+                </span>
+                <h4 className="text-lg sm:text-xl font-bold text-white">
+                  Real Charts, Real Screens, Real Mentorship
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Students don&apos;t just watch video recordings. You experience active market sessions with multi-timeframe correlation, liquidity mapping, and trade execution under the direct guidance of NISM-qualified mentor Bharat Sharma.
+                </p>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  <span className="px-2.5 py-1 rounded-md bg-slate-800 text-[11px] text-slate-300 border border-slate-700">
+                    ✓ Multi-screen setups
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-slate-800 text-[11px] text-slate-300 border border-slate-700">
+                    ✓ Live London & NY sessions
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-slate-800 text-[11px] text-slate-300 border border-slate-700">
+                    ✓ Instant mentor feedback
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
 
       </div>

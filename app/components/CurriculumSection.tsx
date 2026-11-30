@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { InfoIcon } from "./Icons";
 
 export default function CurriculumSection() {
@@ -10,6 +11,8 @@ export default function CurriculumSection() {
     {
       name: "Forex Trading Courses",
       badge: "High Demand",
+      image: "/offline-classroom.jpg",
+      imageAlt: "Forex trading masterclass curriculum session",
       summary: "Master major and minor currency market structure, session liquidity, and institutional SMC frameworks.",
       covers: "Currency market structure, technical analysis, price behaviour, strategy building, risk control.",
       topics: [
@@ -23,6 +26,8 @@ export default function CurriculumSection() {
     {
       name: "Stock Market Trading",
       badge: "Foundational",
+      image: "/chart-analysis.jpg",
+      imageAlt: "Stock market chart analysis and swing trading",
       summary: "Comprehensive market mechanics, equity chart reading, and practical swing/intraday execution concepts.",
       covers: "Market mechanics, chart reading, technical analysis, practical execution concepts.",
       topics: [
@@ -36,6 +41,8 @@ export default function CurriculumSection() {
     {
       name: "Gold (XAU/USD) Trading",
       badge: "Specialized",
+      image: "/trading-floor.jpg",
+      imageAlt: "Gold commodity liquidity and algorithmic moves",
       summary: "Understand the unique volatility, liquidity behavior, and algorithmic delivery of Gold.",
       covers: "Gold market behaviour, liquidity, price action and strategy frameworks.",
       topics: [
@@ -48,6 +55,8 @@ export default function CurriculumSection() {
     {
       name: "Options Trading Courses",
       badge: "Risk-Defined",
+      image: "/live-online-class.jpg",
+      imageAlt: "Options derivatives and defined-risk spreads",
       summary: "Focus on contract mechanics, risk management, and structural strategies — not directional guessing.",
       covers: "Options fundamentals, strategy construction, market structure, risk management.",
       topics: [
@@ -61,6 +70,8 @@ export default function CurriculumSection() {
     {
       name: "Crypto Trading",
       badge: "24/7 Markets",
+      image: "/crypto-trading.jpg",
+      imageAlt: "24/7 Crypto market structure and trend execution",
       summary: "Navigate 24/7 volatility using institutional market structure, trend reading, and technical discipline.",
       covers: "Crypto market structure, price action, technical analysis, trend reading.",
       topics: [
@@ -73,6 +84,8 @@ export default function CurriculumSection() {
     {
       name: "Index Trading",
       badge: "Intraday Focus",
+      image: "/trading-floor.jpg",
+      imageAlt: "Index trading and opening range breakout setups",
       summary: "Disciplined execution on major indices (Nifty, BankNifty, US30, NAS100) using opening ranges and price action.",
       covers: "Index movement, setup identification, chart analysis, disciplined execution.",
       topics: [
@@ -94,6 +107,8 @@ export default function CurriculumSection() {
     { title: "Risk Management & Sizing", desc: "Strict position sizing, risk-to-reward ratios (1:2 minimum) & capital preservation" },
     { title: "Trading Psychology & Discipline", desc: "Overcoming fear, greed, FOMO, and revenge trading via rule checklists" },
   ];
+
+  const selected = courses[activeCourse];
 
   return (
     <section id="curriculum" className="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-200 relative">
@@ -153,64 +168,79 @@ export default function CurriculumSection() {
             })}
           </div>
 
-          {/* Active Course Details Card */}
-          <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 relative clean-card-shadow">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                Detailed Curriculum Breakdown
-              </span>
-              <span className="text-xs font-semibold text-slate-500">
-                Offline Classroom & Live Online
-              </span>
-            </div>
-
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900">
-              {courses[activeCourse].name}
-            </h3>
+          {/* Active Course Details Card with Dynamic Image */}
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200 overflow-hidden clean-card-shadow">
             
-            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              {courses[activeCourse].summary}
-            </p>
-
-            <div className="mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-              <span className="text-slate-700 font-bold block mb-1">What the Curriculum Covers:</span>
-              <p className="text-slate-600">{courses[activeCourse].covers}</p>
-            </div>
-
-            <div className="mt-6">
-              <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">
-                Key Modules & Frameworks:
-              </h4>
-              <ul className="space-y-2.5">
-                {courses[activeCourse].topics.map((topic, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
-                      ✓
-                    </span>
-                    <span>{topic}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {courses[activeCourse].note && (
-              <div className="mt-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium flex items-start gap-2">
-                <InfoIcon className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                <span>{courses[activeCourse].note}</span>
+            {/* Header Image for Active Course */}
+            <div className="relative h-44 sm:h-52 w-full bg-slate-100">
+              <Image
+                src={selected.image}
+                alt={selected.imageAlt}
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent"></div>
+              <div className="absolute bottom-4 left-6 right-6 flex items-end justify-between">
+                <div>
+                  <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500 text-slate-950 shadow-sm">
+                    {selected.badge}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-black text-white mt-1.5 drop-shadow-sm">
+                    {selected.name}
+                  </h3>
+                </div>
+                <span className="text-xs font-semibold text-slate-200 hidden sm:inline bg-slate-900/60 px-2.5 py-1 rounded-md backdrop-blur-xs">
+                  Offline & Online
+                </span>
               </div>
-            )}
-
-            <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="text-xs text-slate-500 text-center sm:text-left">
-                Want to see the full syllabus PDF with week-by-week module breakdown?
-              </div>
-              <a
-                href="#counselling-form"
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs tracking-wide shadow-sm transition whitespace-nowrap"
-              >
-                Get Full Course Details & Fees →
-              </a>
             </div>
+
+            <div className="p-6 sm:p-8">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {selected.summary}
+              </p>
+
+              <div className="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <span className="text-slate-700 font-bold block mb-1">What the Curriculum Covers:</span>
+                <p className="text-slate-600">{selected.covers}</p>
+              </div>
+
+              <div className="mt-5">
+                <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">
+                  Key Modules & Frameworks:
+                </h4>
+                <ul className="space-y-2.5">
+                  {selected.topics.map((topic, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                      <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                        ✓
+                      </span>
+                      <span>{topic}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {selected.note && (
+                <div className="mt-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium flex items-start gap-2">
+                  <InfoIcon className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                  <span>{selected.note}</span>
+                </div>
+              )}
+
+              <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="text-xs text-slate-500 text-center sm:text-left">
+                  Want to see the full syllabus PDF with week-by-week module breakdown?
+                </div>
+                <a
+                  href="#counselling-form"
+                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs tracking-wide shadow-sm transition whitespace-nowrap cursor-pointer transform hover:scale-105 active:scale-95"
+                >
+                  Get Full Course Details & Fees →
+                </a>
+              </div>
+            </div>
+
           </div>
 
         </div>
@@ -230,7 +260,7 @@ export default function CurriculumSection() {
             {syllabusPoints.map((item, index) => (
               <div
                 key={index}
-                className="p-5 rounded-xl bg-white border border-slate-200 clean-card-shadow"
+                className="p-5 rounded-xl bg-white border border-slate-200 clean-card-shadow hover:-translate-y-1 transition duration-200"
               >
                 <div className="flex items-center gap-2 mb-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
