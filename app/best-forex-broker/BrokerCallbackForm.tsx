@@ -12,7 +12,7 @@ interface BrokerCallbackFormProps {
 
 export default function BrokerCallbackForm({
   id = "broker-callback-form",
-  sourceContext = "Forex Broker Page",
+  sourceContext = "kenvoracapital Forex Broker Page",
   title = "Request a Specialist Callback",
   subtitle = "Discuss account types, spreads, platform setup & regulatory protections with an account specialist.",
 }: BrokerCallbackFormProps) {
@@ -22,7 +22,7 @@ export default function BrokerCallbackForm({
     phone: "",
     country: "India",
     experience: "Under 1 year",
-    accountType: "Raw Spread",
+    accountType: "0 ECN Spread",
     confirm18: true,
     consent: true,
   });
@@ -52,9 +52,9 @@ export default function BrokerCallbackForm({
   ];
 
   const accountTypes = [
-    { label: "Standard (Spreads from 1.0, $0 Comm)", value: "Standard" },
-    { label: "Raw Spread (Spreads from 0.0 pips)", value: "Raw Spread" },
-    { label: "Professional (Subject to eligibility)", value: "Professional" },
+    { label: "Low Fixed Spread STP ($0 Commission)", value: "Low Fixed Spread STP" },
+    { label: "0 ECN Spread Account (From 0.0 pips)", value: "0 ECN Spread" },
+    { label: "IB Incentive / Copy Trading Pro", value: "IB & Copy Trading" },
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -123,7 +123,7 @@ export default function BrokerCallbackForm({
       {/* Top Tag */}
       <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-slate-900 text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full shadow-md flex items-center gap-1.5 whitespace-nowrap border border-slate-700">
         <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        Regulated Trading Environment
+        FSA, CySEC &amp; FSCA Regulated • 15 Years
       </div>
 
       {!submitted ? (
@@ -314,7 +314,7 @@ export default function BrokerCallbackForm({
                 <svg className="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
-                <span>Segregated Client Funds • Negative Balance Protection • No Dealing-Desk</span>
+                <span>Instant IB Rebates on Close • INR Payment Support • Low Slippage</span>
               </p>
             </div>
           </form>
