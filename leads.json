@@ -1,0 +1,56 @@
+[
+  {
+    "id": "LEAD-1796112819273",
+    "firstName": "Nanda",
+    "lastName": "Elavarasu",
+    "name": "Nanda Elavarasu",
+    "phone": "+919600817157",
+    "email": "info@pandaece.com",
+    "course": "Broker: 0 ECN Spread Account",
+    "mode": "Exp: 3+ years",
+    "country": "India",
+    "experience": "3+ years",
+    "accountType": "0 ECN Spread",
+    "source": "kenvoracapital Forex Broker Page",
+    "pageUrl": "http://localhost:3000/",
+    "utm_source": "",
+    "utm_medium": "",
+    "utm_campaign": "",
+    "utm_term": "",
+    "gclid": "",
+    "tags": [
+      "kenvoracapital",
+      "Best Forex Broker",
+      "0 ECN Spread"
+    ],
+    "timestamp": "2026-12-01T08:13:39.273Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "LEAD-1796112573488",
+    "firstName": "Nanda",
+    "lastName": "Elavarasu",
+    "name": "Nanda Elavarasu",
+    "phone": "+919600817157",
+    "email": "info@pandaece.com",
+    "course": "Broker: IB & Copy Trading Account",
+    "mode": "Exp: 1–3 years",
+    "country": "India",
+    "experience": "1–3 years",
+    "accountType": "IB & Copy Trading",
+    "source": "kenvoracapital Forex Broker Page",
+    "pageUrl": "http://localhost:3000/",
+    "utm_source": "",
+    "utm_medium": "",
+    "utm_campaign": "",
+    "utm_term": "",
+    "gclid": "",
+    "tags": [
+      "kenvoracapital",
+      "Best Forex Broker",
+      "IB & Copy Trading"
+    ],
+    "timestamp": "2026-12-01T08:09:33.488Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  }
+]

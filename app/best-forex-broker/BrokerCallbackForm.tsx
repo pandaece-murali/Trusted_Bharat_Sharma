@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { IndiaFlagIcon } from "../components/Icons";
 
 interface BrokerCallbackFormProps {
@@ -16,6 +17,7 @@ export default function BrokerCallbackForm({
   title = "Request a Specialist Callback",
   subtitle = "Discuss account types, spreads, platform setup & regulatory protections with an account specialist.",
 }: BrokerCallbackFormProps) {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -90,6 +92,9 @@ export default function BrokerCallbackForm({
     setLoading(true);
 
     try {
+      const params =
+        typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+
       const response = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -98,12 +103,26 @@ export default function BrokerCallbackForm({
           course: `Broker: ${formData.accountType} Account`,
           mode: `Exp: ${formData.experience}`,
           sourceContext,
+          pageUrl: typeof window !== "undefined" ? window.location.href : "https://forex.kenvoracapital.com",
+          utm_source: params?.get("utm_source") || "",
+          utm_medium: params?.get("utm_medium") || "",
+          utm_campaign: params?.get("utm_campaign") || "",
+          utm_term: params?.get("utm_term") || "",
+          gclid: params?.get("gclid") || "",
+          fbclid: params?.get("fbclid") || "",
         }),
       });
 
       const result = await response.json();
 
       if (response.ok && result.success) {
+        const thankYouParams = new URLSearchParams({
+          name: formData.name.trim(),
+          accountType: formData.accountType,
+          country: formData.country,
+          leadId: result.leadId || "",
+        });
+        router.push(`/thank-you?${thankYouParams.toString()}`);
         setSubmitted(true);
       } else {
         setErrorMessage(result.error || "Submission failed. Please try again.");

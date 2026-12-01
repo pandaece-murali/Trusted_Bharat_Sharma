@@ -2,10 +2,111 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 
+const GHL_API_BASE = "https://services.leadconnectorhq.com";
+
+function splitName(fullName: string): { firstName: string; lastName: string } {
+  const parts = fullName.trim().split(/\s+/);
+  const firstName = parts[0] || "";
+  const lastName = parts.slice(1).join(" ");
+  return { firstName, lastName };
+}
+
+function normalizePhone(rawPhone: string, country: string): string {
+  const trimmed = rawPhone.trim();
+  if (trimmed.startsWith("+")) {
+    return "+" + trimmed.slice(1).replace(/\D/g, "");
+  }
+  const digits = trimmed.replace(/\D/g, "");
+  if (country === "India") {
+    const localDigits = digits.startsWith("91") && digits.length > 10 ? digits.slice(2) : digits;
+    return `+91${localDigits}`;
+  }
+  return `+${digits}`;
+}
+
+async function sendToGhlWebhook(webhookUrl: string, payload: Record<string, unknown>) {
+  const res = await fetch(webhookUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`GHL Webhook error (${res.status}): ${text || res.statusText}`);
+  }
+  return true;
+}
+
+async function upsertGhlContact(
+  apiKey: string,
+  locationId: string,
+  lead: {
+    firstName: string;
+    lastName: string;
+    name: string;
+    email: string;
+    phone: string;
+    country: string;
+    accountType: string;
+    experience: string;
+    source: string;
+  }
+) {
+  const tags = [
+    "kenvoracapital",
+    "Best Forex Broker",
+    `Account: ${lead.accountType}`,
+    `Exp: ${lead.experience}`,
+  ];
+
+  const res = await fetch(`${GHL_API_BASE}/contacts/upsert`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      Version: "2021-07-28",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      locationId,
+      firstName: lead.firstName,
+      lastName: lead.lastName,
+      name: lead.name,
+      email: lead.email !== "N/A" ? lead.email : undefined,
+      phone: lead.phone,
+      country: lead.country,
+      source: lead.source,
+      tags,
+    }),
+  });
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`GHL API error (${res.status}): ${text || res.statusText}`);
+  }
+  return res.json().catch(() => ({}));
+}
+
 export async function POST(request: Request) {
   try {
     const data = await request.json();
-    const { name, phone, email, course, mode, country, experience, accountType, sourceContext } = data;
+    const {
+      name,
+      phone,
+      email,
+      course,
+      mode,
+      country = "India",
+      experience = "Under 1 year",
+      accountType = "0 ECN Spread",
+      sourceContext,
+      pageUrl,
+      utm_source,
+      utm_medium,
+      utm_campaign,
+      utm_term,
+      gclid,
+      fbclid,
+    } = data;
 
     if (!name || !phone) {
       return NextResponse.json(
@@ -14,45 +115,114 @@ export async function POST(request: Request) {
       );
     }
 
+    const { firstName, lastName } = splitName(String(name));
+    const normalizedPhone = normalizePhone(String(phone), String(country));
+    const source = sourceContext || "kenvoracapital Forex Broker Page";
+
     const lead = {
       id: "LEAD-" + Date.now(),
-      name,
-      phone,
-      email: email || "N/A",
-      course: course || "General",
-      mode: mode || "N/A",
-      country: country || "India",
-      experience: experience || "N/A",
-      accountType: accountType || "Standard",
+      firstName,
+      lastName,
+      name: String(name).trim(),
+      phone: normalizedPhone,
+      email: email ? String(email).trim() : "N/A",
+      course: course || `Broker: ${accountType} Account`,
+      mode: mode || `Exp: ${experience}`,
+      country: String(country),
+      experience: String(experience),
+      accountType: String(accountType),
+      source,
+      pageUrl: pageUrl || "https://forex.kenvoracapital.com",
+      utm_source: utm_source || "",
+      utm_medium: utm_medium || "",
+      utm_campaign: utm_campaign || "",
+      utm_term: utm_term || "",
+      gclid: gclid || "",
+      fbclid: fbclid || "",
+      tags: ["kenvoracapital", "Best Forex Broker", accountType],
       timestamp: new Date().toISOString(),
       userAgent: request.headers.get("user-agent") || "unknown",
-      source: sourceContext || "Google Ads PPC Landing Page",
     };
 
-    // Store in a local leads.json file so leads are never lost
-    const leadsFilePath = path.join(process.cwd(), "leads.json");
-    let existingLeads: any[] = [];
+    // 1. Send to GoHighLevel (Webhook and/or Contacts Upsert API v2)
+    const ghlWebhookUrl = process.env.GHL_WEBHOOK_URL?.trim();
+    const ghlApiKey = process.env.GHL_API_KEY?.trim();
+    const ghlLocationId = process.env.GHL_LOCATION_ID?.trim();
 
+    let ghlSynced = false;
+    const ghlErrors: string[] = [];
+
+    if (ghlWebhookUrl) {
+      try {
+        await sendToGhlWebhook(ghlWebhookUrl, lead);
+        ghlSynced = true;
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : "Webhook delivery failed";
+        ghlErrors.push(msg);
+        console.error("[GHL Webhook]", msg);
+      }
+    }
+
+    if (ghlApiKey && ghlLocationId) {
+      try {
+        await upsertGhlContact(ghlApiKey, ghlLocationId, {
+          firstName,
+          lastName,
+          name: lead.name,
+          email: lead.email,
+          phone: lead.phone,
+          country: lead.country,
+          accountType: lead.accountType,
+          experience: lead.experience,
+          source: lead.source,
+        });
+        ghlSynced = true;
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : "Contacts API delivery failed";
+        ghlErrors.push(msg);
+        console.error("[GHL Contacts API]", msg);
+      }
+    }
+
+    // 2. Local leads.json fallback (non-blocking on read-only serverless hosts)
     try {
+      const leadsFilePath = path.join(process.cwd(), "leads.json");
+      let existingLeads: unknown[] = [];
+
       if (fs.existsSync(leadsFilePath)) {
         const fileContent = fs.readFileSync(leadsFilePath, "utf8");
         existingLeads = JSON.parse(fileContent);
       }
+
+      existingLeads.unshift(lead);
+      fs.writeFileSync(leadsFilePath, JSON.stringify(existingLeads, null, 2), "utf8");
     } catch {
-      existingLeads = [];
+      // Ignore filesystem write errors in read-only environments
     }
 
-    existingLeads.unshift(lead);
-    fs.writeFileSync(leadsFilePath, JSON.stringify(existingLeads, null, 2), "utf8");
+    if (!ghlWebhookUrl && !(ghlApiKey && ghlLocationId)) {
+      console.warn(
+        "[GHL] Lead saved locally only. Set GHL_WEBHOOK_URL (or GHL_API_KEY + GHL_LOCATION_ID) in .env.local and restart the server."
+      );
+    }
+
+    if ((ghlWebhookUrl || (ghlApiKey && ghlLocationId)) && !ghlSynced) {
+      return NextResponse.json(
+        { error: "Unable to sync lead to CRM right now. Please try again." },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({
       success: true,
-      message: "Enquiry submitted successfully! A senior mentor will contact you shortly.",
+      message: "Enquiry submitted successfully! An account specialist will contact you shortly.",
       leadId: lead.id,
+      ghlSynced,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : "Unknown error";
     return NextResponse.json(
-      { error: "Internal server error: " + err.message },
+      { error: "Internal server error: " + msg },
       { status: 500 }
     );
   }
