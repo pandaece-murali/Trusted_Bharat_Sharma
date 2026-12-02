@@ -11,12 +11,16 @@ function splitName(fullName: string): { firstName: string; lastName: string } {
   return { firstName, lastName };
 }
 
-function normalizePhone(rawPhone: string, country: string): string {
+function normalizePhone(rawPhone: string, rawCountryCode: string, country: string): string {
   const trimmed = rawPhone.trim();
   if (trimmed.startsWith("+")) {
     return "+" + trimmed.slice(1).replace(/\D/g, "");
   }
   const digits = trimmed.replace(/\D/g, "");
+  const codeDigits = rawCountryCode.replace(/\D/g, "");
+  if (codeDigits) {
+    return `+${codeDigits}${digits}`;
+  }
   if (country === "India") {
     const localDigits = digits.startsWith("91") && digits.length > 10 ? digits.slice(2) : digits;
     return `+91${localDigits}`;
@@ -47,6 +51,7 @@ async function upsertGhlContact(
     email: string;
     phone: string;
     country: string;
+    city: string;
     accountType: string;
     experience: string;
     source: string;
@@ -74,6 +79,7 @@ async function upsertGhlContact(
       email: lead.email !== "N/A" ? lead.email : undefined,
       phone: lead.phone,
       country: lead.country,
+      city: lead.city || undefined,
       source: lead.source,
       tags,
     }),
@@ -91,13 +97,16 @@ export async function POST(request: Request) {
     const data = await request.json();
     const {
       name,
+      countryCode = "+91",
       phone,
       email,
       course,
       mode,
       country = "India",
+      city = "",
       experience = "Under 1 year",
       accountType = "0 ECN Spread",
+      currentBrokerInfo = "",
       sourceContext,
       pageUrl,
       utm_source,
@@ -116,7 +125,7 @@ export async function POST(request: Request) {
     }
 
     const { firstName, lastName } = splitName(String(name));
-    const normalizedPhone = normalizePhone(String(phone), String(country));
+    const normalizedPhone = normalizePhone(String(phone), String(countryCode), String(country));
     const source = sourceContext || "kenvoracapital Forex Broker Page";
 
     const lead = {
@@ -124,13 +133,16 @@ export async function POST(request: Request) {
       firstName,
       lastName,
       name: String(name).trim(),
+      countryCode: String(countryCode).trim(),
       phone: normalizedPhone,
       email: email ? String(email).trim() : "N/A",
       course: course || `Broker: ${accountType} Account`,
       mode: mode || `Exp: ${experience}`,
       country: String(country),
+      city: city ? String(city).trim() : "",
       experience: String(experience),
       accountType: String(accountType),
+      currentBrokerInfo: currentBrokerInfo ? String(currentBrokerInfo).trim() : "",
       source,
       pageUrl: pageUrl || "https://forex.kenvoracapital.com",
       utm_source: utm_source || "",
@@ -172,6 +184,7 @@ export async function POST(request: Request) {
           email: lead.email,
           phone: lead.phone,
           country: lead.country,
+          city: lead.city,
           accountType: lead.accountType,
           experience: lead.experience,
           source: lead.source,

@@ -576,6 +576,150 @@ export default function BestForexBrokerPage() {
         </div>
       </section>
 
+      {/* 4.3 Separate Section 1: Get $200 USD Per Sign Up */}
+      <section id="signup-bonus" className="py-6 sm:py-8 lg:py-9 bg-slate-50/70 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl sm:rounded-3xl bg-white border border-emerald-200/80 p-5 sm:p-7 clean-card-shadow">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+              <div className="lg:col-span-7 space-y-2.5 text-center lg:text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-bold">
+                  <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                  <span>IB Partner &amp; Referral Incentive</span>
+                </div>
+                <h2 className="text-xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  Get <span className="text-emerald-600">$200 USD Per Sign Up</span> + High IB Rebates
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Scale your partner income faster with kenvoracapital&apos;s dual-earning structure: earn a flat <strong className="text-slate-900">$200 USD reward per qualified client sign-up</strong> in addition to <strong className="text-emerald-700">instant IB rebate credit upon every trade closure</strong>.
+                </p>
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 text-[11px] font-bold text-slate-700">
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">✓ $200 USD Per Qualified Sign-Up</span>
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">✓ Stacked With Instant Trade-Close Rebates</span>
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">✓ Free Gold Education &amp; Marketing Kit</span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-5 sm:p-6 shadow-lg shadow-emerald-600/20 text-center space-y-3">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-100 block">
+                    Partner Sign-Up Reward
+                  </span>
+                  <div className="text-4xl sm:text-5xl font-black tracking-tight">
+                    $200 <span className="text-lg sm:text-xl font-bold text-emerald-100">USD</span>
+                  </div>
+                  <p className="text-xs text-emerald-50">
+                    Per Qualified Client Sign-Up • Withdrawable via INR / Bank / USDT
+                  </p>
+                  <a
+                    href="#broker-callback-form"
+                    className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs tracking-wide transition inline-block shadow-sm"
+                  >
+                    Activate $200 Per Sign-Up Program →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4.4 Separate Section 2: International Tour Offers (4D/3N Dubai & Thailand Trip with Flight Animation) */}
+      <section id="international-tour" className="py-6 sm:py-8 lg:py-9 bg-white border-b border-slate-200 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl sm:rounded-3xl bg-slate-950 text-white border border-slate-800 p-4 sm:p-6 lg:p-7 shadow-xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+
+              {/* Left Column: Image + Animated Flight Badge */}
+              <div className="lg:col-span-6 relative h-56 sm:h-72 lg:h-80 rounded-2xl overflow-hidden border border-slate-800 shadow-2xl group">
+                <Image
+                  src="/international-tour-offer.jpg"
+                  alt="International Tour Offers — 4D/3N Dubai and Thailand Trip with Flight"
+                  fill
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+
+                {/* Animated Flight Path Overlay */}
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 bg-slate-950/75 backdrop-blur-md border border-white/15 rounded-xl px-3 py-2">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-emerald-300 whitespace-nowrap">
+                    4D / 3N VIP Tour
+                  </span>
+                  <div className="flex-1 flex items-center justify-center relative h-6 overflow-hidden">
+                    <svg viewBox="0 0 180 24" className="w-full h-5" fill="none" aria-hidden="true">
+                      <path
+                        d="M6 16 Q90 2 174 16"
+                        stroke="#34D399"
+                        strokeWidth="1.8"
+                        className="animate-flight-route"
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex items-center justify-center animate-flight">
+                      <svg viewBox="0 0 24 24" className="w-5 h-5 text-white drop-shadow-[0_2px_6px_rgba(16,212,148,0.8)]" fill="currentColor" aria-hidden="true">
+                        <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)" />
+                      </svg>
+                    </div>
+                  </div>
+                  <span className="text-[10px] sm:text-[11px] font-bold text-white whitespace-nowrap">
+                    Dubai • Thailand
+                  </span>
+                </div>
+
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-white font-bold">
+                  <span className="bg-emerald-600/90 px-2.5 py-1 rounded-md backdrop-blur-xs">
+                    Flights + 5-Star Stay Included
+                  </span>
+                  <span className="text-slate-200 hidden sm:inline">kenvoracapital IB Incentive</span>
+                </div>
+              </div>
+
+              {/* Right Column: Tour Details */}
+              <div className="lg:col-span-6 space-y-3 text-center lg:text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] sm:text-xs font-bold">
+                  <span className="animate-flight inline-block">
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-emerald-400" fill="currentColor" aria-hidden="true">
+                      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)" />
+                    </svg>
+                  </span>
+                  <span>International Tour Offers • IB Incentive Program</span>
+                </div>
+
+                <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
+                  4D/3N <span className="text-emerald-400">Dubai &amp; Thailand</span> International Trip
+                </h2>
+
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Achieve partner volume milestones with kenvoracapital and unlock fully sponsored <strong className="text-white">4 Days / 3 Nights international tour packages</strong> to Dubai or Thailand — complete with return flights, luxury accommodation, and exclusive partner networking events.
+                </p>
+
+                <div className="grid grid-cols-2 gap-2.5 text-left">
+                  <div className="p-3 rounded-xl bg-white/5 border border-white/10">
+                    <span className="text-emerald-400 font-black text-xs sm:text-sm block">4D / 3N Dubai</span>
+                    <span className="text-[11px] text-slate-300">Return flights, 5-star hotel, desert safari &amp; VIP gala</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-white/5 border border-white/10">
+                    <span className="text-emerald-400 font-black text-xs sm:text-sm block">4D / 3N Thailand</span>
+                    <span className="text-[11px] text-slate-300">Return flights, beachfront resort &amp; island excursion</span>
+                  </div>
+                </div>
+
+                <div className="pt-1">
+                  <a
+                    href="#broker-callback-form"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs tracking-wide shadow-md shadow-emerald-600/25 transition"
+                  >
+                    <span>Qualify for 4D/3N Dubai &amp; Thailand Trip</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 4.5 Institutional Broker Specifications & IB Rebate Standards */}
       <section id="broker-details" className="py-6 sm:py-8 lg:py-9 bg-slate-50/70 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1422,6 +1566,8 @@ export default function BestForexBrokerPage() {
               <a href="#platform" className="hover:text-white transition">Platforms</a>
               <a href="#account-types" className="hover:text-white transition">Accounts</a>
               <a href="#funding" className="hover:text-white transition">INR &amp; Funding</a>
+              <Link href="/privacy-policy" className="hover:text-white transition">Privacy Policy</Link>
+              <Link href="/terms-and-conditions" className="hover:text-white transition">Terms &amp; Conditions</Link>
               <a href="#broker-callback-form" className="text-emerald-400 hover:underline">Request Callback</a>
             </div>
           </div>

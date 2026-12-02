@@ -60,6 +60,17 @@ html {
   50% { opacity: 1; filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.6)); }
 }
 
+@keyframes flight-glide {
+  0% { transform: translateX(-8px) translateY(3px) rotate(-4deg); }
+  50% { transform: translateX(8px) translateY(-4px) rotate(2deg); }
+  100% { transform: translateX(-8px) translateY(3px) rotate(-4deg); }
+}
+
+@keyframes flight-route {
+  0% { stroke-dashoffset: 48; }
+  100% { stroke-dashoffset: 0; }
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
@@ -87,6 +98,15 @@ html {
 
 .animate-candle {
   animation: candle-pulse 2s ease-in-out infinite;
+}
+
+.animate-flight {
+  animation: flight-glide 3.4s ease-in-out infinite;
+}
+
+.animate-flight-route {
+  stroke-dasharray: 6 6;
+  animation: flight-route 2.4s linear infinite;
 }
 
 /* Scroll reveal helper classes */

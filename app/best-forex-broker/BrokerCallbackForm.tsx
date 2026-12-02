@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { IndiaFlagIcon } from "../components/Icons";
 
 interface BrokerCallbackFormProps {
   id?: string;
@@ -21,10 +20,13 @@ export default function BrokerCallbackForm({
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    countryCode: "+91",
     phone: "",
     country: "India",
+    city: "",
     experience: "Under 1 year",
     accountType: "0 ECN Spread",
+    currentBrokerInfo: "",
     confirm18: true,
     consent: true,
   });
@@ -196,16 +198,21 @@ export default function BrokerCallbackForm({
               />
             </div>
 
-            {/* Phone Number */}
+            {/* Phone Number with Editable Country Code */}
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
                 Phone Number (with Country Code) <span className="text-emerald-600">*</span>
               </label>
               <div className="relative flex">
-                <span className="inline-flex items-center gap-1.5 px-3 rounded-l-xl border border-r-0 border-slate-300 bg-slate-100 text-slate-700 text-sm font-semibold">
-                  <IndiaFlagIcon className="w-4 h-3 rounded-xs shadow-xs" />
-                  <span>+91</span>
-                </span>
+                <input
+                  type="text"
+                  required
+                  aria-label="Country Code"
+                  placeholder="+91"
+                  value={formData.countryCode}
+                  onChange={(e) => setFormData({ ...formData, countryCode: e.target.value })}
+                  className="w-20 shrink-0 bg-slate-100 border border-r-0 border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-slate-900 rounded-l-xl px-2.5 py-2.5 text-center text-sm font-bold placeholder:text-slate-400 outline-none transition"
+                />
                 <input
                   type="tel"
                   required
@@ -217,7 +224,7 @@ export default function BrokerCallbackForm({
               </div>
             </div>
 
-            {/* Country of Residence */}
+            {/* Country & City */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
@@ -236,7 +243,23 @@ export default function BrokerCallbackForm({
                 </select>
               </div>
 
-              {/* Trading Experience */}
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  City <span className="text-emerald-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Mumbai / Dubai"
+                  value={formData.city}
+                  onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                  className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-slate-900 rounded-xl px-3 py-2 text-xs sm:text-sm placeholder:text-slate-400 outline-none transition"
+                />
+              </div>
+            </div>
+
+            {/* Trading Experience & Account Type */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
                   Trading Experience <span className="text-emerald-600">*</span>
@@ -253,24 +276,37 @@ export default function BrokerCallbackForm({
                   ))}
                 </select>
               </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Preferred Account Type <span className="text-emerald-600">*</span>
+                </label>
+                <select
+                  value={formData.accountType}
+                  onChange={(e) => setFormData({ ...formData, accountType: e.target.value })}
+                  className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-slate-900 rounded-xl px-3 py-2 text-xs sm:text-sm outline-none transition cursor-pointer font-medium"
+                >
+                  {accountTypes.map((acc) => (
+                    <option key={acc.value} value={acc.value}>
+                      {acc.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
-            {/* Account Type Preference */}
+            {/* Current Broker's Spread & IB */}
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
-                Preferred Account Type <span className="text-emerald-600">*</span>
+                Current Broker&apos;s Spread &amp; IB (If Using Any Broker)
               </label>
-              <select
-                value={formData.accountType}
-                onChange={(e) => setFormData({ ...formData, accountType: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none transition cursor-pointer font-medium"
-              >
-                {accountTypes.map((acc) => (
-                  <option key={acc.value} value={acc.value}>
-                    {acc.label}
-                  </option>
-                ))}
-              </select>
+              <input
+                type="text"
+                placeholder="e.g. Current broker name, spread (pips) & IB rebate"
+                value={formData.currentBrokerInfo}
+                onChange={(e) => setFormData({ ...formData, currentBrokerInfo: e.target.value })}
+                className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-slate-900 rounded-xl px-3.5 py-2 text-xs sm:text-sm placeholder:text-slate-400 outline-none transition"
+              />
             </div>
 
             {/* Checkbox 1: 18+ and Risk Warning confirmation */}
@@ -365,7 +401,7 @@ export default function BrokerCallbackForm({
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500 font-medium">Registered Phone:</span>
-              <span className="font-bold text-slate-900">+91 {formData.phone}</span>
+              <span className="font-bold text-slate-900">{formData.countryCode} {formData.phone}</span>
             </div>
           </div>
 

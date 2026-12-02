@@ -65,8 +65,12 @@ export default function ThankYouPage() {
               Contracts for Difference (CFDs) and margined forex are leveraged instruments and carry a high risk of rapid capital loss. <strong>74% of retail investor accounts lose money when trading CFDs with this provider.</strong> kenvoracapital operates under FSA, CySEC &amp; FSCA registered frameworks with 15 years of brokerage service.
             </p>
           </div>
-          <div className="text-center text-[10px] sm:text-[11px] text-slate-500">
-            © {new Date().getFullYear()} kenvoracapital. All Rights Reserved.
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] sm:text-[11px] text-slate-500">
+            <span>© {new Date().getFullYear()} kenvoracapital. All Rights Reserved.</span>
+            <div className="flex gap-4">
+              <Link href="/privacy-policy" className="hover:text-white transition">Privacy Policy</Link>
+              <Link href="/terms-and-conditions" className="hover:text-white transition">Terms &amp; Conditions</Link>
+            </div>
           </div>
         </div>
       </footer>

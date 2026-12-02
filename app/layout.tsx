@@ -64,7 +64,9 @@ export const metadata: Metadata = {
     images: ["/kenvora-capital-logo.png"],
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/kenvora-capital-logo.png",
   },
 };
 
