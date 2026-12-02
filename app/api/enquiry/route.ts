@@ -54,15 +54,24 @@ async function upsertGhlContact(
     city: string;
     accountType: string;
     experience: string;
+    currentBrokerInfo: string;
     source: string;
   }
 ) {
   const tags = [
-    "kenvoracapital",
+    "kenvoracapital Landing page",
     "Best Forex Broker",
-    `Account: ${lead.accountType}`,
-    `Exp: ${lead.experience}`,
+    `Google Ads`,
   ];
+
+  const customFields = [
+    { key: "trading_experience", field_value: lead.experience },
+    { key: "preferred_account_type", field_value: lead.accountType },
+    {
+      key: "current_brokers_spread__ib_if_using_any_broker",
+      field_value: lead.currentBrokerInfo,
+    },
+  ].filter((f) => Boolean(f.field_value));
 
   const res = await fetch(`${GHL_API_BASE}/contacts/upsert`, {
     method: "POST",
@@ -82,6 +91,7 @@ async function upsertGhlContact(
       city: lead.city || undefined,
       source: lead.source,
       tags,
+      customFields,
     }),
   });
 
@@ -128,12 +138,18 @@ export async function POST(request: Request) {
     const normalizedPhone = normalizePhone(String(phone), String(countryCode), String(country));
     const source = sourceContext || "kenvoracapital Forex Broker Page";
 
+    const cleanBrokerInfo = currentBrokerInfo ? String(currentBrokerInfo).trim() : "";
+
     const lead = {
       id: "LEAD-" + Date.now(),
       firstName,
       lastName,
+      first_name: firstName,
+      last_name: lastName,
+      full_name: String(name).trim(),
       name: String(name).trim(),
       countryCode: String(countryCode).trim(),
+      country_code: String(countryCode).trim(),
       phone: normalizedPhone,
       email: email ? String(email).trim() : "N/A",
       course: course || `Broker: ${accountType} Account`,
@@ -141,10 +157,14 @@ export async function POST(request: Request) {
       country: String(country),
       city: city ? String(city).trim() : "",
       experience: String(experience),
+      trading_experience: String(experience),
       accountType: String(accountType),
-      currentBrokerInfo: currentBrokerInfo ? String(currentBrokerInfo).trim() : "",
+      preferred_account_type: String(accountType),
+      currentBrokerInfo: cleanBrokerInfo,
+      current_brokers_spread__ib_if_using_any_broker: cleanBrokerInfo,
       source,
       pageUrl: pageUrl || "https://forex.kenvoracapital.com",
+      page_url: pageUrl || "https://forex.kenvoracapital.com",
       utm_source: utm_source || "",
       utm_medium: utm_medium || "",
       utm_campaign: utm_campaign || "",
@@ -187,6 +207,7 @@ export async function POST(request: Request) {
           city: lead.city,
           accountType: lead.accountType,
           experience: lead.experience,
+          currentBrokerInfo: lead.currentBrokerInfo,
           source: lead.source,
         });
         ghlSynced = true;
