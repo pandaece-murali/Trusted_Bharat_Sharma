@@ -4,10 +4,19 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import BrokerCallbackForm from "./BrokerCallbackForm";
+import ScrollReveal from "../components/ScrollReveal";
+import ScrollProgress from "../components/ScrollProgress";
 import {
   StarIcon,
   InfoIcon,
   WarningIcon,
+  ShieldCheckIcon,
+  ZapIcon,
+  TrendingUpIcon,
+  LaptopIcon,
+  SlidersIcon,
+  HandshakeIcon,
+  TrophyIcon,
 } from "../components/Icons";
 
 export default function BestForexBrokerPage() {
@@ -273,7 +282,8 @@ export default function BestForexBrokerPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col overflow-x-hidden selection:bg-emerald-500 selection:text-white">
+      <ScrollProgress />
 
       {/* Header Navigation */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
@@ -314,7 +324,7 @@ export default function BestForexBrokerPage() {
           <div className="flex items-center gap-2 sm:gap-3">
             <a
               href="#broker-callback-form"
-              className="hidden sm:inline-flex px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-emerald-600/20 transition transform active:scale-95"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:via-emerald-600 hover:to-teal-500 text-white font-bold text-xs sm:text-sm tracking-wide shadow-lg shadow-emerald-600/25 hover:shadow-xl hover:shadow-emerald-500/35 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-300"
             >
               Speak to Specialist
             </a>
@@ -339,7 +349,7 @@ export default function BestForexBrokerPage() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white/98 backdrop-blur-md px-4 py-4 space-y-2.5 shadow-xl">
+          <div className="lg:hidden border-t border-slate-200 bg-white/98 backdrop-blur-md px-4 py-4 space-y-2.5 shadow-xl animate-menu-drop">
             <a
               href="#ib-rebates"
               onClick={() => setMobileMenuOpen(false)}
@@ -379,7 +389,7 @@ export default function BestForexBrokerPage() {
               <a
                 href="#broker-callback-form"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm active:scale-98"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/30 active:scale-[0.97] transition-all duration-300"
               >
                 <span>Request Specialist Callback</span>
                 <span>→</span>
@@ -431,13 +441,13 @@ export default function BestForexBrokerPage() {
               <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
                 <a
                   href="#broker-callback-form"
-                  className="px-5 py-2.5 sm:py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-md shadow-emerald-600/25 transition transform active:scale-95 text-center cursor-pointer"
+                  className="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:via-emerald-600 hover:to-teal-500 text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-emerald-600/30 hover:shadow-xl hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-300 text-center cursor-pointer"
                 >
                   Open Account / Claim IB Rebates →
                 </a>
                 <a
                   href="#account-types"
-                  className="px-5 py-2.5 sm:py-3 rounded-xl bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-bold text-xs sm:text-sm tracking-wide transition shadow-xs hover:bg-slate-50 text-center"
+                  className="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:border-emerald-400 text-slate-800 hover:text-emerald-800 font-bold text-xs sm:text-sm tracking-wide shadow-sm hover:shadow-md hover:bg-emerald-50/50 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-300 text-center"
                 >
                   Compare 0 ECN &amp; STP Accounts
                 </a>
@@ -499,6 +509,7 @@ export default function BestForexBrokerPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Spotlight Card: Instant Rebate Credit Upon Trade Closure */}
+          <ScrollReveal direction="up">
           <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white p-5 sm:p-6 lg:p-7 border border-emerald-500/30 shadow-xl mb-5 lg:mb-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
               <div className="lg:col-span-7 space-y-2.5">
@@ -549,19 +560,31 @@ export default function BestForexBrokerPage() {
               </div>
             </div>
           </div>
+          </ScrollReveal>
 
           {/* 6 Complete USP Pillars Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
-            {brokerUsps.map((usp, idx) => (
+            {brokerUsps.map((usp, idx) => {
+              const uspIcons = [
+                <ZapIcon key="zap" className="w-4 h-4 text-emerald-600 animate-icon-float" />,
+                <TrophyIcon key="trophy" className="w-4 h-4 text-emerald-600 animate-icon-float" />,
+                <TrendingUpIcon key="trend" className="w-4 h-4 text-emerald-600 animate-icon-float" />,
+                <LaptopIcon key="laptop" className="w-4 h-4 text-emerald-600 animate-icon-float" />,
+                <SlidersIcon key="sliders" className="w-4 h-4 text-emerald-600 animate-icon-float" />,
+                <ShieldCheckIcon key="shield" className="w-4 h-4 text-emerald-600 animate-icon-float" />,
+              ];
+              return (
+              <ScrollReveal key={idx} direction="up" delay={idx * 70}>
               <div
-                key={idx}
-                className="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:bg-white transition clean-card-shadow"
+                className="group h-full p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:bg-white hover:shadow-lg hover:-translate-y-1 transition-all duration-300 clean-card-shadow"
               >
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                     {usp.tag}
                   </span>
-                  <span className="text-emerald-600 font-black text-xs">0{idx + 1}</span>
+                  <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center group-hover:scale-110 group-hover:bg-emerald-100 transition-all duration-300 shadow-xs">
+                    {uspIcons[idx % uspIcons.length]}
+                  </div>
                 </div>
                 <h3 className="text-sm sm:text-base font-extrabold text-slate-900 mb-1">
                   {usp.title}
@@ -570,7 +593,9 @@ export default function BestForexBrokerPage() {
                   {usp.desc}
                 </p>
               </div>
-            ))}
+              </ScrollReveal>
+              );
+            })}
           </div>
 
         </div>
@@ -579,6 +604,7 @@ export default function BestForexBrokerPage() {
       {/* 4.3 Separate Section 1: Get $200 USD Per Sign Up */}
       <section id="signup-bonus" className="py-6 sm:py-8 lg:py-9 bg-slate-50/70 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal direction="zoom">
           <div className="rounded-2xl sm:rounded-3xl bg-white border border-emerald-200/80 p-5 sm:p-7 clean-card-shadow">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
               <div className="lg:col-span-7 space-y-2.5 text-center lg:text-left">
@@ -612,7 +638,7 @@ export default function BestForexBrokerPage() {
                   </p>
                   <a
                     href="#broker-callback-form"
-                    className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs tracking-wide transition inline-block shadow-sm"
+                    className="w-full py-3 px-4 rounded-xl bg-white hover:bg-emerald-50 text-slate-950 font-extrabold text-xs tracking-wide transition-all duration-300 inline-block shadow-lg shadow-black/20 hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.97]"
                   >
                     Activate $200 Per Sign-Up Program →
                   </a>
@@ -620,12 +646,14 @@ export default function BestForexBrokerPage() {
               </div>
             </div>
           </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* 4.4 Separate Section 2: International Tour Offers (4D/3N Dubai & Thailand Trip with Flight Animation) */}
       <section id="international-tour" className="py-6 sm:py-8 lg:py-9 bg-white border-b border-slate-200 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal direction="up">
           <div className="rounded-2xl sm:rounded-3xl bg-slate-950 text-white border border-slate-800 p-4 sm:p-6 lg:p-7 shadow-xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
 
@@ -635,7 +663,7 @@ export default function BestForexBrokerPage() {
                   src="/international-tour-offer.jpg"
                   alt="International Tour Offers — 4D/3N Dubai and Thailand Trip with Flight"
                   fill
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  className="object-cover object-center animate-kenburns group-hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 1024px) 100vw, 560px"
                   loading="lazy"
                 />
@@ -707,7 +735,7 @@ export default function BestForexBrokerPage() {
                 <div className="pt-1">
                   <a
                     href="#broker-callback-form"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs tracking-wide shadow-md shadow-emerald-600/25 transition"
+                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 via-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-extrabold text-xs tracking-wide shadow-lg shadow-emerald-500/30 hover:shadow-xl hover:shadow-emerald-400/40 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-300"
                   >
                     <span>Qualify for 4D/3N Dubai &amp; Thailand Trip</span>
                     <span>→</span>
@@ -717,6 +745,7 @@ export default function BestForexBrokerPage() {
 
             </div>
           </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -724,6 +753,7 @@ export default function BestForexBrokerPage() {
       <section id="broker-details" className="py-6 sm:py-8 lg:py-9 bg-slate-50/70 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
+          <ScrollReveal direction="up">
           <div className="text-center max-w-3xl mx-auto mb-4 sm:mb-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-bold mb-2">
               <span>15 Years of Service • FSA, CySEC &amp; FSCA Registered</span>
@@ -735,8 +765,10 @@ export default function BestForexBrokerPage() {
               15 years of high-authority regulated service engineered for Gold scalpers, EA-based trading, Copy Trading providers, and IB partners seeking instant rebate credit upon trade closure.
             </p>
           </div>
+          </ScrollReveal>
 
           {/* Detailed Broker Specifications Matrix */}
+          <ScrollReveal direction="up" delay={100}>
           <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden clean-card-shadow mb-4 sm:mb-6">
             <div className="bg-slate-900 px-4 py-3 sm:px-5 sm:py-3.5 text-white flex items-center justify-between">
               <div>
@@ -808,8 +840,10 @@ export default function BestForexBrokerPage() {
 
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Quick Consultation CTA */}
+          <ScrollReveal direction="zoom" delay={120}>
           <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-900 to-teal-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 shadow-lg">
             <div>
               <h4 className="text-sm sm:text-base font-bold">Activate High IB Rebates with Instant Credit Upon Trade Closure</h4>
@@ -819,11 +853,12 @@ export default function BestForexBrokerPage() {
             </div>
             <a
               href="#broker-callback-form"
-              className="px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-bold text-xs whitespace-nowrap transition cursor-pointer shadow-sm text-center"
+              className="px-5 py-3 rounded-xl bg-white hover:bg-emerald-50 text-slate-950 font-extrabold text-xs whitespace-nowrap transition-all duration-300 cursor-pointer shadow-lg shadow-black/25 hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.97] text-center"
             >
               Claim Instant Rebates →
             </a>
           </div>
+          </ScrollReveal>
 
         </div>
       </section>
@@ -832,6 +867,7 @@ export default function BestForexBrokerPage() {
       <section id="markets" className="py-6 sm:py-8 lg:py-9 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
+          <ScrollReveal direction="up">
           <div className="text-center max-w-3xl mx-auto mb-4 sm:mb-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-bold mb-2">
               <span>Global Multi-Asset Access • Daily Market Analysis</span>
@@ -843,13 +879,14 @@ export default function BestForexBrokerPage() {
               Built for Gold (XAU/USD) scalpers, Forex traders, EA bots, and Copy Trading providers across 1,000+ instruments with low slippage.
             </p>
           </div>
+          </ScrollReveal>
 
           {/* Markets Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
-            {marketsData.map((m) => (
+            {marketsData.map((m, idx) => (
+              <ScrollReveal key={m.id} direction="up" delay={idx * 70}>
               <div
-                key={m.id}
-                className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:bg-white hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                className="h-full p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:bg-white hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2.5">
@@ -880,6 +917,7 @@ export default function BestForexBrokerPage() {
                   </div>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
 
@@ -895,6 +933,7 @@ export default function BestForexBrokerPage() {
       <section id="platform" className="py-6 sm:py-8 lg:py-9 bg-slate-950 text-white border-b border-slate-800 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
+          <ScrollReveal direction="up">
           <div className="text-center max-w-3xl mx-auto mb-4 sm:mb-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] sm:text-xs font-bold mb-2">
               <span>EA-Supportive Broker • Low Slippage Infrastructure</span>
@@ -906,13 +945,15 @@ export default function BestForexBrokerPage() {
               MetaTrader 4, MetaTrader 5, cTrader &amp; WebTrader — engineered for ultra-low slippage, algorithmic Expert Advisors (EAs), and Copy Trading providers.
             </p>
           </div>
+          </ScrollReveal>
 
           {/* 6 Core Execution Guarantees */}
+          <ScrollReveal direction="up" delay={80}>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 mb-5">
             
-            <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 transition">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold mb-2 text-xs sm:text-sm">
-                01
+            <div className="group p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300">
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform duration-300">
+                <LaptopIcon className="w-4 h-4 animate-icon-float" />
               </div>
               <h3 className="text-sm sm:text-base font-bold text-white mb-1">EA-Supportive Broker (MT4 / MT5)</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
@@ -920,9 +961,9 @@ export default function BestForexBrokerPage() {
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 transition">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold mb-2 text-xs sm:text-sm">
-                02
+            <div className="group p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300">
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform duration-300">
+                <ZapIcon className="w-4 h-4 animate-icon-float" />
               </div>
               <h3 className="text-sm sm:text-base font-bold text-white mb-1">Low Slippage &amp; Zero Requotes</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
@@ -930,9 +971,9 @@ export default function BestForexBrokerPage() {
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 transition">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold mb-2 text-xs sm:text-sm">
-                03
+            <div className="group p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300">
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform duration-300">
+                <HandshakeIcon className="w-4 h-4 animate-icon-float" />
               </div>
               <h3 className="text-sm sm:text-base font-bold text-white mb-1">Built for Copy Trading Providers</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
@@ -940,9 +981,9 @@ export default function BestForexBrokerPage() {
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 transition">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold mb-2 text-xs sm:text-sm">
-                04
+            <div className="group p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300">
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform duration-300">
+                <TrendingUpIcon className="w-4 h-4 animate-icon-float" />
               </div>
               <h3 className="text-sm sm:text-base font-bold text-white mb-1">0 ECN &amp; Low Fixed STP Feeds</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
@@ -950,9 +991,9 @@ export default function BestForexBrokerPage() {
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 transition">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold mb-2 text-xs sm:text-sm">
-                05
+            <div className="group p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300">
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform duration-300">
+                <ShieldCheckIcon className="w-4 h-4 animate-icon-float" />
               </div>
               <h3 className="text-sm sm:text-base font-bold text-white mb-1">FSA, CySEC &amp; FSCA Safeguarding</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
@@ -977,20 +1018,26 @@ export default function BestForexBrokerPage() {
             </div>
 
           </div>
+          </ScrollReveal>
 
           {/* Institutional Multi-Monitor Trading Station Showcase */}
+          <ScrollReveal direction="zoom" delay={100}>
           <div className="mt-4 sm:mt-5 rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/60 p-4 sm:p-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-              <div className="lg:col-span-6 relative h-52 sm:h-64 lg:h-72 rounded-xl overflow-hidden border border-slate-700/80 shadow-2xl">
+              <div className="lg:col-span-6 relative h-52 sm:h-64 lg:h-72 rounded-xl overflow-hidden border border-slate-700/80 shadow-2xl group">
                 <Image
                   src="/forex-trading-station.jpg"
                   alt="High-Speed Multi-Screen Institutional Trading Station"
                   fill
-                  className="object-cover object-center hover:scale-105 transition-transform duration-700"
+                  className="object-cover object-center animate-kenburns group-hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 1024px) 100vw, 550px"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                <div className="absolute top-2.5 left-3 inline-flex items-center gap-1.5 bg-slate-950/80 border border-emerald-500/40 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-emerald-300">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                  <span>0.4ms Equinix LD4 / NY4</span>
+                </div>
                 <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs text-white">
                   <span className="bg-emerald-600/90 px-2 py-0.5 rounded-md font-bold text-[10px] sm:text-[11px] backdrop-blur-xs">
                     Low Slippage • Gold &amp; EA Ready
@@ -1022,6 +1069,7 @@ export default function BestForexBrokerPage() {
               </div>
             </div>
           </div>
+          </ScrollReveal>
 
         </div>
       </section>
@@ -1030,6 +1078,7 @@ export default function BestForexBrokerPage() {
       <section id="account-types" className="py-6 sm:py-8 lg:py-9 bg-slate-50/70 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
+          <ScrollReveal direction="up">
           <div className="text-center max-w-3xl mx-auto mb-4 sm:mb-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-bold mb-2">
               <span>0 ECN Spreads • Low Fixed STP • High IB Rebates</span>
@@ -1041,13 +1090,14 @@ export default function BestForexBrokerPage() {
               Pick between a 0 ECN Spread account, Low Fixed Spread STP account, or IB &amp; Copy Trading Pro tier — all with instant rebate credit upon trade closure.
             </p>
           </div>
+          </ScrollReveal>
 
           {/* 3 Account Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch mb-4 sm:mb-5">
             {accountTypes.map((acc, index) => (
+              <ScrollReveal key={index} direction="up" delay={index * 90}>
               <div
-                key={index}
-                className={`rounded-2xl p-4 sm:p-5 bg-white flex flex-col justify-between transition-all duration-300 relative ${
+                className={`h-full rounded-2xl p-4 sm:p-5 bg-white flex flex-col justify-between transition-all duration-300 relative hover:-translate-y-1 ${
                   acc.popular
                     ? "border-2 border-emerald-600 shadow-xl shadow-emerald-900/10 hover:shadow-2xl"
                     : "border border-slate-200 clean-card-shadow hover:border-slate-300"
@@ -1099,16 +1149,17 @@ export default function BestForexBrokerPage() {
                 <div className="pt-4">
                   <a
                     href="#broker-callback-form"
-                    className={`w-full py-2.5 px-4 rounded-xl text-center font-bold text-xs tracking-wide transition block cursor-pointer ${
+                    className={`w-full py-3 px-4 rounded-xl text-center font-extrabold text-xs tracking-wide transition-all duration-300 block cursor-pointer active:scale-[0.97] hover:-translate-y-0.5 ${
                       acc.popular
-                        ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/25"
-                        : "bg-slate-100 hover:bg-slate-200 text-slate-800"
+                        ? "bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-600/30 hover:shadow-xl hover:shadow-emerald-500/40"
+                        : "bg-slate-100 hover:bg-emerald-600 text-slate-800 hover:text-white border border-slate-200 hover:border-emerald-600 shadow-sm hover:shadow-lg hover:shadow-emerald-600/25"
                     }`}
                   >
                     Open {acc.name} →
                   </a>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
 
@@ -1124,6 +1175,7 @@ export default function BestForexBrokerPage() {
       <section id="how-to-open" className="py-6 sm:py-8 lg:py-9 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
+          <ScrollReveal direction="up">
           <div className="text-center max-w-3xl mx-auto mb-4 sm:mb-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-800 text-[11px] sm:text-xs font-bold mb-2">
               <span>Fast Onboarding • Personalised Customer Manager</span>
@@ -1135,12 +1187,13 @@ export default function BestForexBrokerPage() {
               Get verified, enable INR / global funding, and start earning instant IB rebates on trade closure in 4 quick steps.
             </p>
           </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             {steps.map((step, idx) => (
+              <ScrollReveal key={idx} direction="up" delay={idx * 80}>
               <div
-                key={idx}
-                className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 clean-card-shadow relative flex flex-col justify-between"
+                className="h-full p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 clean-card-shadow hover:border-emerald-400 hover:-translate-y-1 transition-all duration-300 relative flex flex-col justify-between"
               >
                 <div>
                   <span className="text-xl sm:text-2xl font-black text-emerald-600 block mb-1.5">{step.num}</span>
@@ -1148,6 +1201,7 @@ export default function BestForexBrokerPage() {
                   <p className="text-xs text-slate-600 leading-relaxed">{step.desc}</p>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
 
@@ -1162,6 +1216,7 @@ export default function BestForexBrokerPage() {
       <section id="funding" className="py-6 sm:py-8 lg:py-9 bg-slate-50/70 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
+          <ScrollReveal direction="up">
           <div className="text-center max-w-3xl mx-auto mb-4 sm:mb-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-bold mb-2">
               <span>INR Payment Support • Instant Deposits &amp; Withdrawals</span>
@@ -1173,8 +1228,10 @@ export default function BestForexBrokerPage() {
               Seamless INR payment support alongside international gateways, automated instant deposits &amp; withdrawals, and instant rebate credit upon trade closure.
             </p>
           </div>
+          </ScrollReveal>
 
           {/* 4 Pillars of Broker Funding & Rebates */}
+          <ScrollReveal direction="up" delay={80}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-5">
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 clean-card-shadow">
               <div className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs mb-2.5">
@@ -1216,8 +1273,10 @@ export default function BestForexBrokerPage() {
               </p>
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Payment Methods Bar */}
+          <ScrollReveal direction="zoom" delay={100}>
           <div className="p-3.5 sm:p-5 rounded-2xl bg-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
             <div className="text-center md:text-left">
               <span className="text-[11px] sm:text-xs font-bold text-emerald-400 uppercase tracking-wider block">
@@ -1229,11 +1288,12 @@ export default function BestForexBrokerPage() {
             </div>
             <a
               href="#broker-callback-form"
-              className="px-4 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs whitespace-nowrap transition cursor-pointer"
+              className="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 via-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-extrabold text-xs whitespace-nowrap shadow-lg shadow-emerald-500/30 hover:shadow-xl hover:shadow-emerald-400/40 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-300 cursor-pointer text-center"
             >
               Start With INR / Instant Deposit →
             </a>
           </div>
+          </ScrollReveal>
 
         </div>
       </section>
@@ -1242,6 +1302,7 @@ export default function BestForexBrokerPage() {
       <section id="education" className="py-6 sm:py-8 lg:py-9 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
+          <ScrollReveal direction="up">
           <div className="rounded-2xl sm:rounded-3xl bg-slate-50 border border-slate-200 p-4 sm:p-6 lg:p-7 clean-card-shadow">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
               
@@ -1284,7 +1345,7 @@ export default function BestForexBrokerPage() {
                 <div className="pt-1">
                   <a
                     href="#broker-callback-form"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs tracking-wide shadow-sm transition cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs tracking-wide shadow-lg shadow-emerald-600/30 hover:shadow-xl hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-300 cursor-pointer"
                   >
                     <span>Get Free Gold Education &amp; IB Marketing Kit</span>
                     <span>→</span>
@@ -1292,17 +1353,23 @@ export default function BestForexBrokerPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 relative h-48 sm:h-64 lg:h-72 rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200">
+              <div className="lg:col-span-5 relative h-48 sm:h-64 lg:h-72 rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200 shadow-lg group">
                 <Image
                   src="/chart-analysis.jpg"
                   alt="Free Gold Market Education and Daily Market Analysis Hub"
                   fill
-                  className="object-cover object-top"
+                  className="object-cover object-top animate-kenburns group-hover:scale-105 transition-transform duration-700"
                   style={{ objectPosition: "center 8%" }}
                   sizes="(max-width: 768px) 100vw, 420px"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                <div className="absolute top-2.5 right-2.5 bg-slate-950/80 backdrop-blur-md border border-emerald-400/35 rounded-xl px-2.5 py-1.5 flex items-center gap-2">
+                  <svg viewBox="0 0 60 20" className="w-11 h-4" fill="none" aria-hidden="true">
+                    <path d="M2 16 L14 11 L24 14 L38 6 L48 9 L58 2" stroke="#10D494" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="animate-chart-draw" />
+                  </svg>
+                  <span className="text-[10px] font-extrabold text-emerald-300">XAU/USD Live</span>
+                </div>
                 <div className="absolute bottom-2.5 left-3 right-3 text-white text-[11px] sm:text-xs font-bold">
                   Daily Market Analysis &amp; Free Gold Education Hub
                 </div>
@@ -1310,6 +1377,7 @@ export default function BestForexBrokerPage() {
 
             </div>
           </div>
+          </ScrollReveal>
 
         </div>
       </section>
@@ -1318,6 +1386,7 @@ export default function BestForexBrokerPage() {
       <section className="py-6 sm:py-8 lg:py-9 bg-slate-50/70 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
+          <ScrollReveal direction="up">
           <div className="text-center max-w-3xl mx-auto mb-4 sm:mb-5">
             <h2 className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Personalised Customer Manager &amp; IB Desk
@@ -1326,44 +1395,64 @@ export default function BestForexBrokerPage() {
               Backed by 15 years of dedicated client care — get one-on-one support for INR payments, IB rebate structures, EAs, and Copy Trading setup.
             </p>
           </div>
+          </ScrollReveal>
 
+          <ScrollReveal direction="up" delay={80}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 clean-card-shadow">
-              <span className="text-emerald-600 font-bold text-base sm:text-lg block mb-0.5">1-on-1</span>
+            <div className="group p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 hover:-translate-y-1 transition-all duration-300 clean-card-shadow">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-emerald-600 font-bold text-base sm:text-lg">1-on-1</span>
+                <HandshakeIcon className="w-4 h-4 text-emerald-600 animate-icon-float" />
+              </div>
               <h4 className="text-xs sm:text-sm font-bold text-slate-900 mb-0.5">Personalised Customer Manager</h4>
               <p className="text-[11px] sm:text-xs text-slate-600">Dedicated human point of contact for your account, INR funding &amp; rebates.</p>
             </div>
-            <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 clean-card-shadow">
-              <span className="text-emerald-600 font-bold text-base sm:text-lg block mb-0.5">IB Desk</span>
+            <div className="group p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 hover:-translate-y-1 transition-all duration-300 clean-card-shadow">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-emerald-600 font-bold text-base sm:text-lg">IB Desk</span>
+                <TrophyIcon className="w-4 h-4 text-emerald-600 animate-icon-float" />
+              </div>
               <h4 className="text-xs sm:text-sm font-bold text-slate-900 mb-0.5">IB Incentive Program Support</h4>
               <p className="text-[11px] sm:text-xs text-slate-600">Custom rebate tracking, instant trade-close credit &amp; free marketing materials.</p>
             </div>
-            <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 clean-card-shadow">
-              <span className="text-emerald-600 font-bold text-base sm:text-lg block mb-0.5">EA / Copy</span>
+            <div className="group p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 hover:-translate-y-1 transition-all duration-300 clean-card-shadow">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-emerald-600 font-bold text-base sm:text-lg">EA / Copy</span>
+                <ZapIcon className="w-4 h-4 text-emerald-600 animate-icon-float" />
+              </div>
               <h4 className="text-xs sm:text-sm font-bold text-slate-900 mb-0.5">Gold, EA &amp; Copy Setup</h4>
               <p className="text-[11px] sm:text-xs text-slate-600">Hands-on help configuring 0 ECN, Low Fixed STP, EAs &amp; Copy Trading.</p>
             </div>
-            <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 clean-card-shadow">
-              <span className="text-emerald-600 font-bold text-base sm:text-lg block mb-0.5">15 Years</span>
+            <div className="group p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 hover:-translate-y-1 transition-all duration-300 clean-card-shadow">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-emerald-600 font-bold text-base sm:text-lg">15 Years</span>
+                <ShieldCheckIcon className="w-4 h-4 text-emerald-600 animate-icon-float" />
+              </div>
               <h4 className="text-xs sm:text-sm font-bold text-slate-900 mb-0.5">FSA, CySEC &amp; FSCA Compliant</h4>
               <p className="text-[11px] sm:text-xs text-slate-600">Long-standing multi-jurisdiction governance and transparent reporting.</p>
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Dedicated Specialist Support Showcase with Image */}
+          <ScrollReveal direction="zoom" delay={100}>
           <div className="mt-4 sm:mt-5 rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 lg:p-6 clean-card-shadow">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-              <div className="lg:col-span-5 relative h-52 sm:h-64 lg:h-68 rounded-xl overflow-hidden border border-slate-200 shadow-md">
+              <div className="lg:col-span-5 relative h-52 sm:h-64 lg:h-68 rounded-xl overflow-hidden border border-slate-200 shadow-lg group">
                 <Image
                   src="/broker-support-specialist.jpg"
                   alt="Personalised Customer Manager Providing Live Market Desk Support"
                   fill
-                  className="object-cover object-top hover:scale-105 transition-transform duration-700"
+                  className="object-cover object-top animate-kenburns group-hover:scale-105 transition-transform duration-700"
                   style={{ objectPosition: "center 10%" }}
                   sizes="(max-width: 1024px) 100vw, 450px"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                <div className="absolute top-2.5 left-3 inline-flex items-center gap-1.5 bg-slate-950/80 border border-emerald-500/40 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-emerald-300">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                  <span>Specialist Online</span>
+                </div>
                 <div className="absolute bottom-2.5 left-3 right-3 text-white text-xs font-bold flex items-center justify-between">
                   <span>Personalised Customer Manager</span>
                   <span className="bg-emerald-600 px-2 py-0.5 rounded text-[10px] font-extrabold">24/5 Desk</span>
@@ -1383,7 +1472,7 @@ export default function BestForexBrokerPage() {
                 <div className="pt-1">
                   <a
                     href="#broker-callback-form"
-                    className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs tracking-wide shadow-sm transition"
+                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs tracking-wide shadow-lg shadow-emerald-600/30 hover:shadow-xl hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-300"
                   >
                     <span>Connect With Your Personalised Manager</span>
                     <span>→</span>
@@ -1392,6 +1481,7 @@ export default function BestForexBrokerPage() {
               </div>
             </div>
           </div>
+          </ScrollReveal>
 
         </div>
       </section>
@@ -1400,6 +1490,7 @@ export default function BestForexBrokerPage() {
       <section id="testimonials" className="py-6 sm:py-8 lg:py-9 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
+          <ScrollReveal direction="up">
           <div className="text-center max-w-3xl mx-auto mb-4 sm:mb-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-bold mb-2">
               <span>Verified Live Trader &amp; IB Reviews</span>
@@ -1411,8 +1502,10 @@ export default function BestForexBrokerPage() {
               Feedback from Gold scalpers, EA traders, Copy Trading providers, and IBs enjoying low slippage and instant trade-close rebates.
             </p>
           </div>
+          </ScrollReveal>
 
           {/* Aggregate Rating Banner */}
+          <ScrollReveal direction="up" delay={70}>
           <div className="mb-4 sm:mb-5 p-3 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div className="flex items-center justify-center sm:justify-start gap-2.5">
               <div className="flex items-center text-amber-400">
@@ -1430,6 +1523,7 @@ export default function BestForexBrokerPage() {
               <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-emerald-700">✓ FSA, CySEC &amp; FSCA</span>
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Single-Row Infinite Horizontal Scrolling Testimonials */}
           <div className="relative overflow-hidden py-2 -mx-4 px-4 sm:mx-0 sm:px-0">
@@ -1490,6 +1584,7 @@ export default function BestForexBrokerPage() {
       <section id="faq" className="py-6 sm:py-8 lg:py-9 bg-slate-50/70 border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
+          <ScrollReveal direction="up">
           <div className="text-center mb-4 sm:mb-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-bold mb-2">
               <span>Clarity &amp; High-Authority Compliance</span>
@@ -1501,7 +1596,9 @@ export default function BestForexBrokerPage() {
               Clear answers on instant rebate credit upon trade closure, INR funding, 0 ECN/Fixed STP accounts, and FSA, CySEC &amp; FSCA regulation.
             </p>
           </div>
+          </ScrollReveal>
 
+          <ScrollReveal direction="up" delay={80}>
           <div className="space-y-2">
             {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
@@ -1530,6 +1627,7 @@ export default function BestForexBrokerPage() {
               );
             })}
           </div>
+          </ScrollReveal>
 
         </div>
       </section>
@@ -1597,11 +1695,11 @@ export default function BestForexBrokerPage() {
       </footer>
 
       {/* 13. Mobile Sticky Bottom Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 border-t border-slate-200 p-2 sm:p-2.5 backdrop-blur-lg lg:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 border-t border-slate-200 p-2 sm:p-2.5 backdrop-blur-lg lg:hidden shadow-[0_-6px_24px_rgba(15,23,42,0.12)]">
         <div className="max-w-md mx-auto flex items-center gap-2">
           <a
             href="#broker-callback-form"
-            className="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 shadow-md shadow-emerald-600/30 active:scale-[0.98] transition cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/35 active:scale-[0.97] transition-all duration-300 cursor-pointer"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
             <span>Speak to an Account Specialist</span>
