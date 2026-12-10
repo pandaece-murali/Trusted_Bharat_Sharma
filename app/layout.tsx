@@ -216,10 +216,18 @@ export default function RootLayout({
 <body className="min-h-full flex flex-col font-sans bg-white text-slate-900 antialiased selection:bg-emerald-500 selection:text-white">
   {children}
 
+  {/* Google Tag Manager / gtag.js */}
   <Script
-    src="https://www.googletagmanager.com/gtm.js?id=GTM-KG8CDM52"
+    src="https://www.googletagmanager.com/gtm.js?id=GTM-MPVBMKPN"
     strategy="afterInteractive"
   />
+  <Script id="google-tag-manager-gtag" strategy="afterInteractive">
+    {`
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+    `}
+  </Script>
 
   {/* Meta Pixel Code */}
   <Script id="meta-pixel" strategy="afterInteractive">
@@ -237,6 +245,14 @@ export default function RootLayout({
       fbq('track', 'PageView');
     `}
   </Script>
+
+  {/* PandaECE External Tracking */}
+  <Script
+    id="pandaece-external-tracking"
+    src="https://link.pandaece.com/js/external-tracking.js"
+    data-tracking-id="tk_08c5ab1c2fbe4176b00fceff89056057"
+    strategy="afterInteractive"
+  />
 
   <noscript>
     <img

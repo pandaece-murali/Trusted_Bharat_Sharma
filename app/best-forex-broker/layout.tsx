@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "Best Forex Broker | kenvoracapital — 0 ECN Spreads & Instant IB Rebates",
@@ -15,14 +14,5 @@ export default function BestForexBrokerLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <>
-      {children}
-      <Script
-        src="https://link.pandaece.com/js/external-tracking.js"
-        data-tracking-id="tk_08c5ab1c2fbe4176b00fceff89056057"
-        strategy="afterInteractive"
-      />
-    </>
-  );
+  return <>{children}</>;
 }
