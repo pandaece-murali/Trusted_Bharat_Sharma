@@ -228,7 +228,19 @@ export default function RootLayout({
       gtag('js', new Date());
     `}
   </Script>
-
+  {/* Google tag (gtag.js) - AW-18619725201 */}
+  <Script
+    src="https://www.googletagmanager.com/gtag/js?id=AW-18619725201"
+    strategy="afterInteractive"
+  />
+  <Script id="google-ads-gtag" strategy="afterInteractive">
+    {`
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-18619725201');
+    `}
+  </Script>
   {/* Meta Pixel Code */}
   <Script id="meta-pixel" strategy="afterInteractive">
     {`
