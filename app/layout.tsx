@@ -6,23 +6,10 @@ const SITE_URL = "https://forex.kenvoracapital.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || SITE_URL),
-  title: "Best Forex Broker | kenvoracapital — 0 ECN Spreads & Instant IB Rebates",
+  title: "Forex and CFD Trading | Kenvora Capital",
   description:
-    "Looking for the Best Forex Broker? Trade with kenvoracapital (forex.kenvoracapital.com) — FSA, CySEC & FSCA registered with 15 years of service, 0 ECN spreads, Low Fixed STP accounts, low slippage, INR payment support, instant deposits & withdrawals, and instant IB rebate credit upon trade closure.",
-  keywords: [
-    "Best Forex Broker",
-    "Best Forex Broker in India",
-    "Best Forex Broker for Gold Scalpers",
-    "kenvoracapital",
-    "forex.kenvoracapital.com",
-    "0 ECN Spread Account",
-    "Low Fixed Spread STP",
-    "Instant IB Rebates",
-    "EA-Supportive Broker",
-    "Copy Trading Broker",
-    "INR Payment Support Forex Broker",
-    "FSA CySEC FSCA Regulated Broker",
-  ],
+    "Forex and CFD trading information, account costs, leverage risks, risk management tools, and callback request form.",
+  keywords: ["forex", "CFD trading", "account costs", "leverage risks", "Kenvora Capital"],
   authors: [{ name: "kenvoracapital", url: SITE_URL }],
   creator: "kenvoracapital",
   publisher: "kenvoracapital",
@@ -41,27 +28,18 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Best Forex Broker | kenvoracapital — Regulated Forex & Gold Broker",
-    description:
-      "Best Forex Broker for Gold scalpers, EA-based trading & Copy Trading providers. 0 ECN spreads, Low Fixed STP, INR payment support & instant IB rebate credit upon trade closure.",
+    title: "Forex and CFD Trading | Kenvora Capital",
+    description: "Forex and CFD trading information, account costs, leverage risks, risk management tools, and callback request form.",
     url: SITE_URL,
     type: "website",
     locale: "en_IN",
-    siteName: "kenvoracapital",
-    images: [
-      {
-        url: "/kenvora-capital-logo.png",
-        width: 1200,
-        height: 630,
-        alt: "kenvoracapital — Best Forex Broker",
-      },
-    ],
+    siteName: "Kenvora Capital",
+    images: [{ url: "/kenvora-capital-logo.png", width: 1200, height: 630, alt: "Kenvora Capital" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Forex Broker | kenvoracapital",
-    description:
-      "FSA, CySEC & FSCA registered forex broker with 15 years of service, 0 ECN spreads, INR funding, and instant trade-close IB rebates.",
+    title: "Forex and CFD Trading | Kenvora Capital",
+    description: "Forex and CFD trading information, account costs, leverage risks, risk management tools, and callback request form.",
     images: ["/kenvora-capital-logo.png"],
   },
   icons: {
