@@ -182,26 +182,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Script id="google-tag-manager-init" strategy="beforeInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-          `}
-        </Script>
       </head>
       
 <body className="min-h-full flex flex-col font-sans bg-white text-slate-900 antialiased selection:bg-emerald-500 selection:text-white">
   {children}
 
-  {/* Google Tag Manager / gtag.js */}
+  {/* Google tag (gtag.js) - AW-18665283473 */}
   <Script
-    src="https://www.googletagmanager.com/gtm.js?id=GTM-K443VVRN"
-    strategy="afterInteractive"
-  />
-  {/* Google tag (gtag.js) - AW-18619725201 */}
-  <Script
-    src="https://www.googletagmanager.com/gtag/js?id=AW-18619725201"
+    src="https://www.googletagmanager.com/gtag/js?id=AW-18665283473"
     strategy="afterInteractive"
   />
   <Script id="google-ads-gtag" strategy="afterInteractive">
@@ -209,7 +197,7 @@ export default function RootLayout({
       window.dataLayer = window.dataLayer || [];
       function gtag(){window.dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'AW-18619725201');
+      gtag('config', 'AW-18665283473');
     `}
   </Script>
   {/* Meta Pixel Code */}
